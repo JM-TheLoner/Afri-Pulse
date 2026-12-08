@@ -1,373 +1,442 @@
-.Header {
-    height: 100%;
-    width: 100%;
-    font-weight:bolder;
-    font-size:1em;
-    z-index: 9;
-    position: sticky;
-    top: 0;
-  }
-  @keyframes slideinnav {
-    from{
-        background-color: transparent;
-        width: 0em;
-    }
-    to{
-        background-color: rgba(255, 109, 111, 0.8);
-        width: 16em;
-    }
-  }
-  @keyframes slideopennav {
-    0%{
-        display:none;
-    }
-    40%{
-      display:none;
-      margin-left: -40px;
-    }
-    100%{
-        display: content;
-    }
-  }
-.Topbar{
-  background:linear-gradient(to bottom, rgb(255, 248, 248), rgb(255, 240, 240));
-  width:100%;
-  font-family:Georgia, 'Times New Roman', Times, serif; 
-  height: 3.5em;
-  z-index: 7;
+/* Font: not chosen yet. Add the font-family for the whole site once it is picked. */
+
+/* Colors used in the header and footer
+   page dark:  #050b1a    bar dark:  #07132b    panel dark: #0a1a38
+   red:        #e10a0a    red light: #f2334f    white text: #F5F4F9    soft text: #b8c2d6 */
+
+.Header, .Header *, .smallHeader, .smallHeader *{
+  box-sizing: border-box;
+}
+
+.smallHeader{
+  display: none;
+}
+.Header{
+  height: 55px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+}
+.topBar{
+  height: 100%;
+  width: 100%;
+  padding: 3px 15px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #050b1a;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.brand{
   display: flex;
-  border-bottom: 2px solid rgb(155, 155, 155);
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  width: fit-content;
+}
+.logoImg{
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.brandName{
+  font-size: 22px;
+  font-weight: 700;
+  color: #F5F4F9;
 }
 
-.Navbar{    
-  background:rgb(255, 240, 240);
-  width: 200px;
-  height: 100vmin;
-  font-family:Georgia, 'Times New Roman', Times, serif;  
-  z-index: 8;
-  animation: slideinnav 100ms linear 0ms 1, slideopennav 175ms linear 0ms 1;
-  transition: 100ms ease-in-out 100ms;  
-  border: 2px solid rgb(155, 155, 155);
-  border-bottom-right-radius: 10px;
-  border-top-right-radius: 10px;
-  top: 0px;
-  position: absolute; 
-  border-top-left-radius: 0px;
-  border-bottom-left-radius: 0px;
-  backdrop-filter: blur(50px);
+/* The four page links */
+.navLinks{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+.navLink{
+  position: relative;
+  height: 75%;
+  padding: 0px 16px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4dbe9;
+  text-decoration: none;
+  transition: color 150ms ease-in-out;
+}
+.navLink::after{
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0px;
+  height: 2px;
+  border-radius: 3px 3px 0px 0px;
+  background: #e10a0a;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 150ms ease-in-out;
+}
+.navLink:hover{
+  color: #F5F4F9;
+}
+.navLink:hover::after{
+  transform: scaleX(1);
+}
+.navLinkActive{
+  color: #F5F4F9;
+}
+.navLinkActive::after,
+.navLinkActive:hover::after{
+  transform: scaleX(1);
 }
 
-  .linklist{
-    color: black;
-    margin-bottom: 10px; 
-    margin-left: 20px;
-    animation: slideopennav 175ms linear 0ms 1;
-    text-align: left;
-    width: 80%;
-    height:3em;
+/* Right side: Login, or the bell and profile button */
+.barRight{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-height: 40px;
+}
+.loginBtn{
+  height: 35px;
+  padding: 0px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #F5F4F9;
+  text-decoration: none;
+  background: #e10a0a;
+  transition: background 150ms ease-in-out, box-shadow 150ms ease-in-out, transform 150ms ease-in-out;
+}
+.loginBtn:hover,
+.loginBtn:focus-visible{
+  background: #b50000;
+  color: #fdfdfe;  
+  box-shadow: 0 2px 6px rgba(203, 0, 0, 0.55);
+  transform: translateY(-1px);
+}
+.bellBtn{
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 150ms ease-in-out;
+}
+.bellBtn:hover,
+.bellBtn:focus-visible{
+  background: rgba(255, 255, 255, 0.1);
+}
+.bellImg{
+  height: 22px;
+  width: auto;
+  display: block;
+  color: #F5F4F9;
+}
+.bellBtn:hover .bellImg,
+.bellBtn:focus-visible .bellImg{
+  color: #e10a0a;
+}
+.profileBtn{
+  height: 35px;
+  width: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  background: #14264a;
+  transition: border-color 150ms ease-in-out, box-shadow 150ms ease-in-out;
+}
+.profileBtn:hover,
+.profileBtn:focus-visible{
+  border-color: #e10a0a;
+  /* box-shadow: 0 0 0px 3px rgba(225, 10, 45, 0.3); */
+}
+.profileImg{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Phone header (the computer header is hidden) */
+@media screen and (max-width: 749.98px){
+  .Header{
+    display: none;
+  }
+  .smallHeader{
+    display: block;
+  }
+  .smallBar{
+    height: 56px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    padding: 0px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #050b1a;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .logoImg{
+    height: 32px;
+  }
+  .brandName{
     font-size: 20px;
-    padding-bottom: 10px;
-    color: black;
-    text-decoration: none;
-    display:flex;
   }
-  .linklist:hover{
-    color: red;
-    background-image:linear-gradient(to right, rgba(221, 47, 47, 0.9), rgba(206, 124, 124, 0.9), rgba(255, 206, 206, 0.85));
-    border: 2px solid rgb(211, 211, 211);
-    border-radius: 5px;
-    cursor: pointer;
+  .smallBarRight{
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  
-.headbtnlinetwo{
-  font-size: 30px;
-  margin-top: 20px;
-  font-weight: 500;
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  position: relative;
-  bottom:10px;
-  left:365px;
-}
- .App-logo2{
-  height: 30vmin;
-  pointer-events: none;
-  margin-left: 60px;
-  position: relative;
-  bottom:80px;
-  left:405px;
-}
-.homelogo{
-  height: 15vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 30px;
-  right: 30px;
-}
-.homepos{
-  position: relative;
-  top: 15px;
-  right: 50px;
-}
-.aboutlogo{
-  height: 7vmin;
-  pointer-events: none;
-  position: relative;
-  top: 4px;
-  left: 4px;
-}
-.aboutpos{
-  position: relative;
-  top: 15px;
-  left: 18px;
-}
-.contlogo{
-  height: 15vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 25px;
-  right: 30px;
-}
-.contpos{
-  position: relative;
-  top: 20px;
-  right: 50px;
-}
-.questionlogo{
-  height: 15vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 23px;
-  right: 27px;
-}
-.questionpos{
-  position: relative;
-  top: 20px;
-  right: 50px;
-}
-.loglogo{
-  height: 15vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 23px;
-  right: 27px;
-}
-.logpos{
-  position: relative;
-  top: 20px;
-  right: 50px;
-}
-.statlogo{
-  height: 10vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 8px;
-  right: 7px;
-}
-.statpos{
-  position: relative;
-  top: 20px;
-  right: 12px;
-}
-.userlogo{
-  height: 15vmin;
-  pointer-events: none;
-  position: relative;
-  bottom: 23px;
-  right: 27px;
-}
-.userpos{
-  position: relative;
-  top: 20px;
-  right: 50px;
-}
-  .Navbar:hover,
-  .Navbar:focus{
-    backdrop-filter: blur(10px);
-  }
-  
-  .App-logo1 {
-    height: 36vmin;
-    pointer-events: none;
-    background: transparent;
-    border: transparent;
-    position:relative; bottom:135px; right:0px;
-    animation: slideopennav 175ms linear 0ms 1;
-    margin-bottom: -200px;
-  }
-
-  .menubtn{
+  .hamburger{
     height: 40px;
     width: 40px;
-    background-color: #acacac;
-    border-radius:5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 0px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    margin-top: 5px;
-    margin-left: 3px;
   }
-  .logoutbutton{
-    height: 30px;
-    width: 100px;
-    background-color: #b8b8b8;
-    color: #010921;
-    border-radius:20px;
+  .bar{
+    height: 3px;
+    width: 28px;
+    border-radius: 3px;
+    background: #F5F4F9;
+  }
+
+  /* The menu: a dim cover over the page, and a panel sliding in from the right */
+  .menuCover{
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    visibility: hidden;
+    transition: visibility 0ms linear 150ms;
+  }
+  .menuCoverOpen{
+    visibility: visible;
+    transition: visibility 0ms linear 0ms;
+  }
+  .menuBackdrop{
+    position: absolute;
+    inset: 0;
+    background: rgba(2, 6, 16, 0.6);
+    opacity: 0;
+    transition: opacity 150ms ease-in-out;
+  }
+  .menuCoverOpen .menuBackdrop{
+    opacity: 1;
+  }
+  .menuPanel{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 72%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    background: #050b1a;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px 0px 0px 12px;
+    transform: translateX(100%);
+    transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menuCoverOpen .menuPanel{
+    transform: translateX(0);
+  }
+  .menuTop{
+    height: 72px;
+    margin: 0px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .menuTopRight{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .closeBtn{
+    position: relative;
+    height: 40px;
+    width: 40px;
+    padding: 0px;
+    background: transparent;
+    border: none;
     cursor: pointer;
-    position:relative;
-    left: 570px;
-    top: 10px;
   }
-.headbtnline{
-  font-weight: 500;
-  color: rgb(39, 39, 39);
-}
-.headbtnlineone{
-  font-size: 40px;
-  margin-top:-10px;
-  margin-bottom:-10px;
-}
-  .menubtn:hover,
-  .dmenubtn:hover{
-    background-color: #858585;
-    transition: ease-in-out;
+  .closeBar{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    height: 3px;
+    width: 26px;
+    border-radius: 3px;
+    background: #F5F4F9;
+    transform: translate(-50%, -50%) rotate(45deg);
   }
-
-.linksclosed .Navbar{
-  background:transparent;
-  width: 3.5em;
-  height: 100%;
-  font-family:Georgia, 'Times New Roman', Times, serif;  
-  z-index: 8;
-  transition: 100ms ease-in-out 100ms;  
-  border: 0px solid rgb(155, 155, 155);
-  top: 0px;
-  position: absolute; 
-  backdrop-filter: blur(0px);
-}
-.linksclosed .Navbar:hover{
-  background:linear-gradient(to right, rgba(255, 255, 255, 0.9), rgba(255, 206, 206, 0.85), rgba(255, 109, 111, 0.8));
-  backdrop-filter: blur(80px);
-  border: 2px solid rgb(155, 155, 155);
-  border-top-left-radius: 0px;
-  border-bottom-left-radius: 0px;
-  border-bottom-right-radius: 10px;
-  border-top-right-radius: 10px;
-  opacity:0.4;
-}
-
-.linksclosed .App-logo1{
-  display: none;
-}
-.linksclosed .linklist{
-  display: none;
-}
-
-
-  @media screen and (max-width:992px) {
-    .Header ul {
-      color: black;
-      list-style-type: none;
-      display:contents;
-      flex-wrap: nowrap;
-      align-items:flex-end;
-    }
-    .totheright{
-        display: flex;
-        justify-content: flex-end;
-        align-items: flex-end;
-    }
-    .headspace4{
-        display: none;
-      }
-
-      .Header li:hover, 
-      .Header li:focus {
-        padding:  0.6rem;
-      }
-      
-    .Header li {
-        padding: 0.4rem;
+  .closeBar:last-child{
+    transform: translate(-50%, -50%) rotate(-45deg);
   }
-      .dHeader li:hover, 
-      .dHeader li:focus {
-        padding:  0.6rem;
-      }
-      
-    .dHeader li {
-        padding: 0.4rem;
+  .menuLinks{
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
   }
-
-    .headspacelog{
-        margin-top: -5px;
-        font-size: 13px;
-        margin-left: -60px;
-        margin-right: 10px;
-    } 
-
-    .headspace1{
-        padding-left: 1.4em;
-        margin-top: -5px;
-        font-size: 13px;
-    }
-
-    .headspace2{
-        margin-left: -26em;
-        margin-right: -1em;
-        margin-top: -5px;
-        font-size: 13px;
-    }
-
-    .headspace{
-        margin-top: -5px;
-        font-size: 13px;
-        margin-left: -30px;
-    }
-
-    .home{
-        display: none;
-    }
-
-    .App-logo1{
-        height: 10vmin;
-        pointer-events: none;
-        margin-left: 1em;
-    }
-    .App-logo4{
-      height: 10vmin;
-      pointer-events: none;
-      margin-left: 0em;
-    }
-    .App-logo2{
-        height: 8vmin;
-        pointer-events: none;
-        margin-left: 1em;
-        right: 10px;
-    }
-
-    .Header {
-        background: transparent;
-        backdrop-filter: blur(80px);
-        height: 4em;
-        font-weight:bolder;
-        font-size:1em;
-        text-align:left;
-        display: flex;
-        align-items: center;
-        font-family:Georgia, 'Times New Roman', Times, serif;
-        position: sticky;
-        top: 0;
-        z-index: 9;
-      }
-      .dHeader {
-        background: #010921;
-        backdrop-filter: blur(80px);
-        height: 4em;
-        font-weight:bolder;
-        font-size:1em;
-        text-align:left;
-        display: flex;
-        align-items: center;
-        font-family:Georgia, 'Times New Roman', Times, serif;
-        position: sticky;
-        top: 0;
-        z-index: 9;
-      }
+  .menuLink{
+    position: relative;
+    height: 50px;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 400;
+    color: #F5F4F9;
+    text-decoration: none;
+    transition: background 150ms ease-in-out;
   }
+  .menuLink:hover,
+  .menuLink:focus-visible{
+    background: linear-gradient(90deg, rgba(201, 201, 201, 0.171) 0%, rgba(225, 10, 45, 0) 100%);
+  }
+  .menuLinkActive{
+    background: linear-gradient(90deg, rgba(225, 10, 10, 0.6) 0%, rgba(225, 10, 45, 0) 100%);
+  }
+  .menuLinkActive::before{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #e10a0a;
+  }
+  .menuBottom{
+    margin: auto 20px 0px 20px;
+    padding: 5px 0px 15px 0px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+    justify-content: center;
+  }
+  .menuLogout{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .logoutBtn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 500;
+    color: #b8c2d6;
+    cursor: pointer;
+    transition: color 150ms ease-in-out, background 150ms ease-in-out;
+  }
+  .logoutBtn:hover,
+  .logoutBtn:focus-visible{
+    color: #F5F4F9;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .logoutImg{
+    height: 22px;
+    width: auto;
+    display: block;
+  }
+  .menuSocials{
+    display: flex;
+    align-items: center;
+    padding-top: 15px;
+    gap: 15px;
+    width: 100%;
+    justify-content: center;
+    padding-bottom: 15px;
+  }
+  .menuSocialLink{
+    height: 25px;
+    width: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 150ms ease-in-out, transform 150ms ease-in-out;
+    background-color: #F5F4F9;
+  }
+  .menuSocialLink:hover,
+  .menuSocialLink:focus-visible{
+    transform: translateY(-1.5px);
+    background-color: #050b1a;
+  }
+  .menuSocialImg{
+    height: 70%;
+    width: 70%;
+    object-fit: contain;
+    display: block;
+    color: #050b1a;
+  }
+  .menuSocialLink:hover .menuSocialImg,
+  .menuSocialLink:focus-visible .menuSocialImg{
+    color: #F5F4F9;
+  }
+}
+
+/* The narrowest phones */
+@media screen and (max-width: 359.98px){
+  .brandName{
+    font-size: 17px;
+  }
+  .smallBar{
+    padding: 0px 10px;
+  }
+  .smallBarRight{
+    gap: 4px;
+  }
+}
+
+/* Tablets and small laptops */
+@media screen and (min-width: 900px) and (max-width: 1099.98px){
+  .topBar{
+    padding: 0px 20px;
+  }
+  .navLink{
+    padding: 0px 12px;
+    font-size: 14px;
+  }
+  .navLink::after{
+    left: 12px;
+    right: 12px;
+  }
+}

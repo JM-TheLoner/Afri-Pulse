@@ -1,108 +1,260 @@
 import '../Stylesheets/Home.css'
-import '../Stylesheets/Background.css'
+import homeImgWide from '../Assets/images/homeImgWide.png'
+import homeImgSlim from '../Assets/images/homeImgSlim.png'
+import homeFacilImg from '../Assets/images/homeFacilImg.png'
+import homeFacilBg from '../Assets/images/homeFacilBg.png'
+import Header from './Layout/Header'
+import Footer from './Layout/Footer'
+import { Link, useNavigate } from 'react-router-dom'
+import { Fragment, useContext, useEffect, useState } from 'react'
 import DataContext from '../Context/DataContext'
-import { useContext, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import img from '../Assets/homeimg.jpg'
-import bloodbag from '../Assets/bloodbag.png'
-import bloodhand from '../Assets/bloodhand.png'
-// import bg from './bg.jpg'
+import { FaDroplet, FaUsers, FaCity, FaRegHospital, FaLocationDot, FaHandHoldingHeart, FaPeopleGroup, FaArrowRight, FaMagnifyingGlass, FaUser, FaRegCalendarCheck   , FaBriefcaseMedical, FaRegHeart } from 'react-icons/fa6'
+import { MdOutlineWaterDrop } from "react-icons/md";
+
 
 const Home = () => {
 
-  const { setvisibility, navigate, locationDataobj } = useContext(DataContext)
+  const { api, locations } = useContext(DataContext)
+  const navigate = useNavigate()
+
+  // Section two: the numbers come from GET /stats/public
+  const [stats, setStats] = useState(null)
+  const [statsStatus, setStatsStatus] = useState('loading')
+
+  // Section four: the State and City dropdowns
+  const [state, setState] = useState('')
+  const [city, setCity] = useState('')
+
+  useEffect(() => {
+    let cancelled = false
+    const loadStats = async () => {
+      try {
+        const res = await api.get('/stats/public')
+        if (cancelled) return
+        setStats(res.data.stats)
+        setStatsStatus('done')
+      } catch (err) {
+        if (cancelled) return
+        setStatsStatus('failed')
+      }
+    }
+    loadStats()
+    return () => { cancelled = true }
+  }, [api])
+
+  // Shows a dash while loading or if the numbers could not be loaded
+  const showNumber = (value) => {
+    if (statsStatus !== 'done' || typeof value !== 'number') return '—'
+    return value.toLocaleString('en-US')
+  }
+
+  const statItems = [
+    { word: 'Donations Completed', value: stats?.donationsCompleted, Icon: MdOutlineWaterDrop },
+    { word: 'Requests Completed', value: stats?.requestsCompleted, Icon: FaUsers },
+    { word: 'Approved Facilities', value: stats?.facilities, Icon: FaRegHospital },
+    { word: 'States Covered', value: stats?.states, Icon: FaLocationDot }
+  ]
+
+  const infoCards = [
+    {
+      title: 'Why Give Blood?',
+      text: 'Every second, someone somewhere needs a blood transfusion, whether it is a mother, a child, or a victim of an accident.',
+      Icon: FaDroplet,
+      link: ''   // add the external link for this card here
+    },
+    {
+      title: 'Why Donations Help',
+      text: 'Donating blood can save lives, support communities and give hope to those in critical need.',
+      Icon: FaHandHoldingHeart,
+      link: ''   // add the external link for this card here
+    },
+    {
+      title: 'Not Just for Donors',
+      text: 'AfriPulse also helps people who need blood find it, whether for surgery, illness or emergencies.',
+      Icon: FaPeopleGroup,
+      link: ''   // add the external link for this card here
+    }
+  ]
+
+  const steps = [
+    { word: 'Registration', text: 'Create an account in minutes.', Icon: FaUser },
+    { word: 'Make a Request', text: 'Donate or request blood with ease.', Icon: FaRegCalendarCheck    },
+    { word: 'Collect or Donate', text: 'Visit the facility or receive the blood.', Icon: FaBriefcaseMedical },
+    { word: 'Self-Care', text: 'Follow our tips for a safe and healthy experience.', Icon: FaRegHeart }
+  ]
+
+  // City stays empty and greyed out until a state is picked
+  const picked = locations.find((place) => place.state === state)
+  const cityList = picked ? picked.cities : []
+
+  const handleState = (e) => {
+    setState(e.target.value)
+    setCity('')
+  }
+
+  // Sends the person to the public facilities page with the place in the address
+  const handleSearch = (e) => {
+    e.preventDefault()
+    if (!state) return
+    const params = new URLSearchParams({ state })
+    if (city) params.set('city', city)
+    navigate(`/facilities/public?${params.toString()}`)
+  }
 
   useEffect(()=>{
     window.scrollTo(0,0)
  }, [])
 
- const linkstyle = {
-  color: 'red'
-}
-
- const donormen = 5982;
- const donorwomen = 3856;
-
- const totalDonors = donormen + donorwomen 
-
-  const move = (e) =>{
-    e.preventDefault()
-    navigate('/register/personal')
-  }
-  const move1 = (e) =>{
-    e.preventDefault()
-    navigate('/faq')
-  }
-  
-  const locationslength = Object.keys(locationDataobj).length
 
   return (
-    <div className='Home' onClick={setvisibility(false)}>
-      {/* <div className='backgroundspread'>
-        <div className='wave4'>
-          <div className='bg4'></div>
+    <div className='Home'>
+      <Header />
+  {/* Section one: hero */}
+      <section className='homeSectionOne'>
+        <picture className='homeSectionOneImage'>
+          {/* hero photo for phones (portrait) */}
+          <source media='(max-width: 749.98px)' srcSet={homeImgSlim} />
+          {/* hero photo for computers and tablets (wide) */}
+          <img src={homeImgWide} className='homeSectionOneImg' alt='A smiling blood donor' />
+        </picture>
+        <div className='homeSectionOneOverlay'></div>
+        <div className='homeSectionOneText'>
+          <h1 className='homeSectionOneTitle'>
+            Connecting people to the <span className='homeSectionOneRed'>blood</span> they need
+          </h1>
+          <p className='homeSectionOneParagraph'>
+            AfriPulse helps people find facilities with available blood and connects willing donors with facilities that need them.
+          </p>
+          <div className='homeSectionOneLine'></div>
         </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave3'>
-          <div className='bg3'></div>
+      </section>
+
+      {/* Section two: statistics */}
+      <section className='homeSectionTwo'>
+        <div className='homeSectionTwoInner'>
+          {statItems.map(({ word, value, Icon }) => (
+            <div key={word} className='homeSectionTwoStat'>
+              <Icon className='homeSectionTwoIcon' />
+              <div className='homeSectionTwoStatText'>
+                <p className='homeSectionTwoNumber'>123</p>
+                {/* <p className='homeSectionTwoNumber'>{showNumber(value)}</p> */}
+                <p className='homeSectionTwoWord'>{word}</p>
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave2'>
-          <div className='bg2'></div>          
+      </section>
+
+      {/* Section three: information cards */}
+      <section className='homeSectionThree'>
+        <div className='homeSectionThreeInner'>
+          {infoCards.map(({ title, text, Icon, link }) => (
+            <div key={title} className='homeSectionThreeCard'>
+              <Icon className='homeSectionThreeIcon' />
+              <h2 className='homeSectionThreeTitle'>{title}</h2>
+              <p className='homeSectionThreeText'>{text}</p>
+              <a href={link} className='homeSectionThreeLink' target='_blank' rel='noopener noreferrer'>
+                Learn more <FaArrowRight className='homeSectionThreeArrow' />
+              </a>
+            </div>
+          ))}
         </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave1'>
-          <div className='bg1'></div>
+      </section>
+
+      {/* Section four: find a facility */}
+      <section className='homeSectionFour'>
+        <img src={homeFacilBg} className='homeSectionFourBackground' alt='Facility search background' />
+        <div className='homeSectionFourInner'>
+          <div className='homeSectionFourHeading'>
+            <h2 className='homeSectionFourTitle'>
+              Find a facility <span className='homeSectionFourRed'>near you</span>
+            </h2>
+            <p className='homeSectionFourParagraph'>Discover approved facilities.</p>
+          </div>
+
+          <form className='homeSectionFourForm' onSubmit={handleSearch}>
+            <div className='homeSectionFourSelects'>
+              <div className='homeSectionFourField'>
+                <FaLocationDot className='homeSectionFourFieldIcon' />
+                <select
+                  className='homeSectionFourSelect'
+                  value={state}
+                  onChange={handleState}
+                  aria-label='State'
+                >
+                  <option value=''>Select State</option>
+                  {locations.map((place) => (
+                    <option key={place.id} value={place.state}>{place.state}</option>
+                  ))}
+                </select>
+              </div>
+              <div className='homeSectionFourField'>
+                <FaCity className='homeSectionFourFieldIcon' />
+                <select
+                  className='homeSectionFourSelect'
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  disabled={!state}
+                  aria-label='City'
+                >
+                  <option value=''>{state ? 'All cities' : 'Select City'}</option>
+                  {cityList.map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <button
+              type='submit'
+              className={state ? 'homeSectionFourButton' : 'homeSectionFourButton homeSectionFourButtonOff'}
+              disabled={!state}
+            >
+              <FaMagnifyingGlass className='homeSectionFourButtonIcon' />
+              Search Facilities
+            </button>
+          </form>
+          <img src={homeFacilImg} className='homeSectionFourMap' alt='Map of Nigeria' />
         </div>
-      </div>*/}
-      <div className='spliting'>
-        <div className='leftside'>
-          <h1 className='TopLine'>A drop of blood for you could be a drop of life for someone else</h1>
-          <h1 className='LineTwo'>In Nigeria, There is an urgent need for blood. Nigeria's National Blood Transfusion Service, NBTC, collects only 500,000 pints of blood every year</h1>
-          <h1 className='LineThree'>That leaves a shortfall of about 73%. Over 1.7 Million pints of Blood</h1>          
-          <h1 className='LineFour'>The person who needs this blood could be a child with stage 3 Leukemia, or a father who got in an accident on his way to work</h1>
-          <div className='sidebuttons'>
-            <button className='donbtnhome' onClick={(e)=>{move(e)}}>Become A Donor</button>
-            <button className='donbtnhome1' onClick={(e)=>{move1(e)}}>Find Out More</button>
+      </section>
+
+      {/* Section five: request process */}
+      <section className='homeSectionFive'>
+        <div className='homeSectionFiveInner'>
+          <h2 className='homeSectionFiveTitle'>Request Process</h2>
+          <p className='homeSectionFiveParagraph'>Get the blood you need, or help others, in just a few steps.</p>
+          <div className='homeSectionFiveSteps'>
+            {steps.map(({ word, text, Icon }, index) => (
+              <Fragment key={word}>
+                <div className='homeSectionFiveCard'>
+                  <span className='homeSectionFiveNumber'>{index + 1}</span>
+                  <Icon className='homeSectionFiveIcon' />
+                  <div className='homeSectionFiveCardText'>
+                    <h3 className='homeSectionFiveWord'>{word}</h3>
+                    <p className='homeSectionFiveText'>{text}</p>
+                  </div>
+                </div>
+                {index < steps.length - 1 && (
+                  <span className='homeSectionFiveArrow'>&gt;</span>
+                )}
+              </Fragment>
+            ))}
           </div>
         </div>
-        <div className='rightside'>
-          <img src={bloodbag} alt='bloodbag' className='homeimg'></img>
+      </section>
+
+      {/* Section six: FAQ banner */}
+      <section className='homeSectionSix'>
+        <div className='homeSectionSixInner'>
+          <FaDroplet className='homeSectionSixIcon' />
+          <p className='homeSectionSixFact'>Over 1.5 million people in Nigeria are in need of blood each year.</p>
+          <p className='homeSectionSixMessage'>Together, we can build a safer, healthier Nigeria.</p>
+          <Link to='/faq' className='homeSectionSixButton'>
+            Find out more <FaArrowRight className='homeSectionSixArrow' />
+          </Link>
         </div>
-      </div>      
-
-      <div className='homeWrapper'>
-        <img src={bloodhand} alt='imgone' className='bloodimg'></img>
-        <p className='gift'>Gift a Life</p>
-
-        <div className='sidepanels'>
-          <div className='totalwrapper5'>
-            <img src={img} alt='imgone' className='imgone'></img>
-            <p className='totaltitle'>Why Donate?</p>
-            <p className='smalltitle1'>Donors change lives. They save families. Finding a reason to donate isn't hard. Just take a look around you. Communities thrive when people help eachother. It can even just be your good deed of the month. We have {totalDonors} Donors right now</p>
-            <Link className='smalltitle' style={linkstyle} to={'/register/personal'}>Become one Today</Link>
-          </div>
-
-          <div className='totalwrapper6'>
-            <img src={img} alt='imgone' className='imgone'></img>
-            <p className='totaltitlehome'>Where can I Donate</p>
-            <p className='smalltitle11'>We have {locationslength} locations accross the country</p>
-            <Link className='smalltitle2' style={linkstyle} to={'/contact'}>Find the location closest to you</Link>
-          </div>
-
-          <div className='totalwrapper7'>
-            <img src={img} alt='imgone' className='imgone'></img>
-            <p className='totaltitle'>Am I Eligible to Donate</p>
-            <p className='smalltitle1'>There are many criteria that you need to meet to qualify for blood donation.</p>
-            <p className='smalltitle3'>Tattoos, diseases or even pregnancy need to be talked about with a doctor before you can safely donate blood</p>
-            <a className='wholinkhome' href='https://www.who.int/campaigns/world-blood-donor-day/2018/who-can-give-blood#:~:text=Below%20are%20some%20basic%20eligibility,that%20appropriate%20consent%20is%20obtained.' target="_blank" rel="noopener noreferrer">Read More...</a>
-          </div>
-        </div>
-      </div>
-  </div>
+      </section>
+      <Footer />
+    </div>
   )
 }
 

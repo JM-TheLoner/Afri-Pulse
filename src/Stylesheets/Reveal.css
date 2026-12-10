@@ -1,0 +1,42 @@
+div.reveal {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition:
+    opacity 0.25s ease-in-out,
+    transform 0.25s ease-in-out;
+}
+
+div.reveal.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+div.reverseReveal {
+  opacity: 0;
+  transform: translateX(10px);
+  transition:
+    opacity 0.25s ease-in-out,
+    transform 0.25s ease-in-out;
+}
+
+div.reverseReveal.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  div.reverseReveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

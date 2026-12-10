@@ -13,7 +13,7 @@ body::-webkit-scrollbar {
   width: 100%;
   padding-top: 55px;
   background: #050b1a;
-  color: #ffffff;
+  color: #F4F5F9;
   overflow-x: hidden;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -67,6 +67,7 @@ body::-webkit-scrollbar {
   line-height: 1.12;
   font-weight: 800;
   color: #F4F5F9;
+  animation: titleFade 400ms ease-in-out 0ms;
 }
 .homeSectionOneRed{
   color: #e10a0a;
@@ -77,6 +78,7 @@ body::-webkit-scrollbar {
   font-size: 18px;
   line-height: 1.45;
   color: #F4F5F9;
+  animation: titleFade 500ms ease-in-out 0ms;
 }
 .homeSectionOneLine{
   width: 150px;
@@ -84,6 +86,7 @@ body::-webkit-scrollbar {
   margin-top: 22px;
   border-radius: 2px;
   background: linear-gradient(90deg, #e10a0a 70%, rgba(225, 10, 45, 0) 100%);
+  animation: titleFade 600ms ease-in-out 0ms;
 }
 
 /* ---------- Section two: statistics ---------- */
@@ -750,4 +753,41 @@ body::-webkit-scrollbar {
   .homeSectionOneTitle{
     font-size: 28px;
   }
+}
+@keyframes titleFade{
+  0%{
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  40%{
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+
+@property --num {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.number-animation {
+  --num: 0;
+  counter-reset: num var(--num);
+  font-variant-numeric: tabular-nums;
+  animation: count-up 1s ease forwards;
+}
+
+.number-animation::after {
+  content: counter(num);
+}
+
+@keyframes count-up {
+  from { --num: 0; }
+  to { --num: var(--target); }
 }

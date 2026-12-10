@@ -1,50 +1,130 @@
-.Lost{
-    background-color: rgb(255, 212, 212);
-    max-width: 100%;
-    flex-grow: 1;
-    height: 90vh;
-    color: black;
-    justify-content: center;
-}
-.topline{
-    padding-top: 8em;
-    text-align: center;
+/* Font is left unset on purpose, it will be chosen later */
+
+.NotFound, .NotFound *{
+  box-sizing: border-box;
 }
 
-.first{
-    margin-right: 10px;
-    font-size: 100px;
-    margin-top: -3em;
-    font-weight: 300;
-    font-style: normal;
-    font-family: 'Times New Roman', Times, serif;
+body::-webkit-scrollbar {
+  display: none;
 }
 
-.second{
-    font-weight:lighter;
-    font-size: 110px;
+
+/* The whole page area. The top space is for the fixed header. */
+.NotFound{
+  width: 100%;
+  height: 100vh;
+  padding-top: 55px;
+  background: #050b1a;
+  color: #f4f5f9;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: 150ms ease-in-out 0ms;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background-image: url('../Assets/images/lostBgWide.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.notFoundContent{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  height: calc(100% - 80px);
+}
+.notFoundDrop{
+  width: 100px;
+  height: auto;
+  display: block;
+}
+.notFoundGlow{
+  width: 360px;
+  max-width: 65%;
+  height: 2px;
+  margin-top: 0px;
+  background: linear-gradient(90deg, rgba(225, 10, 45, 0), #e10a0a, rgba(225, 10, 45, 0));
+  box-shadow: 0 0 18px 3px rgba(225, 10, 45, 0.55);
+}
+.notFoundNumber{
+  margin-top: 15px;
+  font-size: 80px;
+  line-height: 1;
+  font-weight: 900;
+  color: #F4F5F9;
+  margin: 0;
+}
+.notFoundTitle{
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #F4F5F9;
+  margin: 0;
+}
+.notFoundRed{
+  color: #e10a0a;
+}
+.notFoundText{
+  max-width: 550px;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: #e3e8f2;
+}
+.notFoundButton{
+  margin-top: 10px;
+  padding: 10px 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #ff1616 0%, #b80a0a 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 8px -4px rgba(225, 10, 10, 0.9);
+  transition: 150ms ease-in-out;
+}
+.notFoundButton:hover,
+.notFoundButton:focus-visible{
+  background: linear-gradient(180deg, #d00101 0%, #a00000 100%);
+  outline: none;
+}
+.notFoundButton:active{
+  transform: scale(0.98);
+}
+.notFoundButtonIcon{
+  height: 18px;
+  width: 18px;
 }
 
-.third{
-    margin-left: 10px;
-    font-size: 100px;
-    margin-top: -3em;
-    font-weight: 300;
-    font-style: normal;
-    font-family: 'Times New Roman', Times, serif;
-}
-
-.bottomline{
-    color: black;
-    margin-top: 2em;
-    font-size: 25px;
-    font-family: 'Times New Roman', Times, serif;
-    text-align: center;
-}
-
-.bottomline .link{
-    color: rgb(255, 0, 0)
-}
-.bottomline .link:hover{
-    color: rgb(153, 0, 0)
+/* ---------- Phones ---------- */
+@media screen and (max-width: 749.98px){
+  .NotFound{
+    padding: 50px 0px 0px 0px;
+    background-image: url('../Assets/images/lostBgSlim.png');
+  }
+  .notFoundDrop{
+    width: 90px;
+  }
+  .notFoundNumber{
+    font-size: 80px;
+  }
+  .notFoundTitle{
+    font-size: 40px;
+  }
+  .notFoundText{
+    font-size: 15px;
+  }
+  .notFoundButton{
+    margin-top: 15px;
+    padding: 12px 25px;
+    font-size: 15px;
+  }
 }

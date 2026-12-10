@@ -1,15 +1,17 @@
 import '../Stylesheets/Home.css'
+import Header from './Layout/Header'
+import Footer from './Layout/Footer'
+import Reveal from './Effects/Reveal'
+import ReverseReveal from './Effects/ReverseReveal'
+import DataContext from '../Context/DataContext'
+import { Link, useNavigate } from 'react-router-dom'
+import { Fragment, useContext, useEffect, useState } from 'react'
+import { FaDroplet, FaUsers, FaCity, FaRegHospital, FaLocationDot, FaHandHoldingHeart, FaPeopleGroup, FaArrowRight, FaMagnifyingGlass, FaUser, FaRegCalendarCheck   , FaBriefcaseMedical, FaRegHeart } from 'react-icons/fa6'
+import { MdOutlineWaterDrop } from "react-icons/md";
 import homeImgWide from '../Assets/images/homeImgWide.png'
 import homeImgSlim from '../Assets/images/homeImgSlim.png'
 import homeFacilImg from '../Assets/images/homeFacilImg.png'
 import homeFacilBg from '../Assets/images/homeFacilBg.png'
-import Header from './Layout/Header'
-import Footer from './Layout/Footer'
-import { Link, useNavigate } from 'react-router-dom'
-import { Fragment, useContext, useEffect, useState } from 'react'
-import DataContext from '../Context/DataContext'
-import { FaDroplet, FaUsers, FaCity, FaRegHospital, FaLocationDot, FaHandHoldingHeart, FaPeopleGroup, FaArrowRight, FaMagnifyingGlass, FaUser, FaRegCalendarCheck   , FaBriefcaseMedical, FaRegHeart } from 'react-icons/fa6'
-import { MdOutlineWaterDrop } from "react-icons/md";
 
 
 const Home = () => {
@@ -42,9 +44,9 @@ const Home = () => {
     return () => { cancelled = true }
   }, [api])
 
-  // Shows a dash while loading or if the numbers could not be loaded
+  // Shows the return while loading or if the numbers could not be loaded
   const showNumber = (value) => {
-    if (statsStatus !== 'done' || typeof value !== 'number') return '—'
+    if (statsStatus !== 'done' || typeof value !== 'number') return '0'
     return value.toLocaleString('en-US')
   }
 
@@ -105,12 +107,11 @@ const Home = () => {
     window.scrollTo(0,0)
  }, [])
 
-
   return (
     <div className='Home'>
       <Header />
   {/* Section one: hero */}
-      <section className='homeSectionOne'>
+      <Reveal className='homeSectionOne'>
         <picture className='homeSectionOneImage'>
           {/* hero photo for phones (portrait) */}
           <source media='(max-width: 749.98px)' srcSet={homeImgSlim} />
@@ -127,26 +128,32 @@ const Home = () => {
           </p>
           <div className='homeSectionOneLine'></div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Section two: statistics */}
-      <section className='homeSectionTwo'>
+      <ReverseReveal className='homeSectionTwo'>
         <div className='homeSectionTwoInner'>
           {statItems.map(({ word, value, Icon }) => (
             <div key={word} className='homeSectionTwoStat'>
               <Icon className='homeSectionTwoIcon' />
               <div className='homeSectionTwoStatText'>
-                <p className='homeSectionTwoNumber'>123</p>
-                {/* <p className='homeSectionTwoNumber'>{showNumber(value)}</p> */}
+                {/* <p className='homeSectionTwoNumber number-animation animate--50'>{showNumber(value)}</p> */}
+                
+                <p   
+                  key={Math.round(showNumber(value))}
+                  className="homeSectionTwoNumber number-animation"
+                  aria-label={Math.round(showNumber(value))}
+                  style={{ "--target": Math.round(showNumber(value)) }}
+                />
                 <p className='homeSectionTwoWord'>{word}</p>
               </div>
             </div>
           ))}
         </div>
-      </section>
+      </ReverseReveal>
 
       {/* Section three: information cards */}
-      <section className='homeSectionThree'>
+      <Reveal className='homeSectionThree'>
         <div className='homeSectionThreeInner'>
           {infoCards.map(({ title, text, Icon, link }) => (
             <div key={title} className='homeSectionThreeCard'>
@@ -159,10 +166,10 @@ const Home = () => {
             </div>
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Section four: find a facility */}
-      <section className='homeSectionFour'>
+      <ReverseReveal className='homeSectionFour'>
         <img src={homeFacilBg} className='homeSectionFourBackground' alt='Facility search background' />
         <div className='homeSectionFourInner'>
           <div className='homeSectionFourHeading'>
@@ -215,10 +222,10 @@ const Home = () => {
           </form>
           <img src={homeFacilImg} className='homeSectionFourMap' alt='Map of Nigeria' />
         </div>
-      </section>
+      </ReverseReveal>
 
       {/* Section five: request process */}
-      <section className='homeSectionFive'>
+      <Reveal className='homeSectionFive'>
         <div className='homeSectionFiveInner'>
           <h2 className='homeSectionFiveTitle'>Request Process</h2>
           <p className='homeSectionFiveParagraph'>Get the blood you need, or help others, in just a few steps.</p>
@@ -240,10 +247,10 @@ const Home = () => {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Section six: FAQ banner */}
-      <section className='homeSectionSix'>
+      <ReverseReveal className='homeSectionSix'>
         <div className='homeSectionSixInner'>
           <FaDroplet className='homeSectionSixIcon' />
           <p className='homeSectionSixFact'>Over 1.5 million people in Nigeria are in need of blood each year.</p>
@@ -252,7 +259,7 @@ const Home = () => {
             Find out more <FaArrowRight className='homeSectionSixArrow' />
           </Link>
         </div>
-      </section>
+      </ReverseReveal>
       <Footer />
     </div>
   )

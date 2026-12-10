@@ -1,46 +1,36 @@
 import '../Stylesheets/Lost.css'
-import '../Stylesheets/Background.css'
-import { useEffect, useContext } from 'react'
-import DataContext from '../Context/DataContext'
+import Header from './Layout/Header'
+import Footer from './Layout/Footer'
+import Reveal from './Effects/Reveal'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { FaArrowLeft } from 'react-icons/fa6'
+import lostImg from '../Assets/images/lostImg.png'
 
 const Lost = () => {
-
-  const { setvisibility } = useContext(DataContext)
 
   useEffect(()=>{
     window.scrollTo(0,0)
  }, [])
 
   return (
-      <div className="Lost" onClick={setvisibility(false)}>
-        <div className='backgroundspread'>
-        <div className='wave4'>
-          <div className='bg4'></div>
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave3'>
-          <div className='bg3'></div>
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave2'>
-          <div className='bg2'></div>          
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave1'>
-          <div className='bg1'></div>
-        </div>
-      </div>
-        <div className="topline">
-          <h1><span className="first">404</span><span className="second">|</span><span className="third">Page not found</span></h1>
-        </div>
-        <div>
-          <h3 className="bottomline">click <Link to={'/'} className="link">Here</Link> to see our home page</h3>
-        </div>
-      </div>
+    <main className='NotFound'>
+      <Header/>
+      <Reveal className='notFoundContent'>
+        <img src={lostImg} className='notFoundDrop' alt='' />
+        <div className='notFoundGlow'></div>
+        <h1 className='notFoundNumber'>404</h1>
+        <h2 className='notFoundTitle'>Page <span className='notFoundRed'>Not</span> Found</h2>
+        <p className='notFoundText'>
+          The page you're looking for doesn't exist, has been moved, or may have been removed.
+        </p>
+        <Link to='/' className='notFoundButton'>
+          <FaArrowLeft className='notFoundButtonIcon' />
+          Go Back Home
+        </Link>
+      </Reveal>
+      <Footer/>
+    </main>
   )
 }
 

@@ -1,168 +1,301 @@
+import Header from './Layout/Header'
+import Footer from './Layout/Footer'
+import Reveal from './Effects/Reveal'
+import ReverseReveal from './Effects/ReverseReveal'
+import { useState, useRef, useLayoutEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { FaChevronDown } from 'react-icons/fa6'
+import { FaRegCircle } from "react-icons/fa";
 import '../Stylesheets/Faq.css'
-import '../Stylesheets/Background.css'
-import DataContext from '../Context/DataContext'
-import { useContext, useState } from 'react'
+
+// Section names for the selector (the questions live in their own lists below)
+const sections = [
+  { id: 'understanding', name: 'Understanding Blood' },
+  { id: 'donating', name: 'Donating Blood' },
+  { id: 'preparing', name: 'Donation Preparation' },
+  { id: 'finding', name: 'Finding Blood' },
+  { id: 'safety', name: 'Safety & Transfusion' },
+]
+
+// Understanding Blood
+const understandingBlood = [
+  {
+    id: 'understanding1',
+    question: 'What are the different blood groups?',
+    answer:
+      'There are four main blood groups: A, B, AB and O. They are decided by markers called antigens on the surface of red blood cells. Each group is also either Rh positive or Rh negative, which gives eight common blood types: A+, A-, B+, B-, AB+, AB-, O+ and O-. Your blood group is inherited from your parents and does not change, and a doctor or donation centre can confirm yours with a simple test.',
+  },
+  {
+    id: 'understanding2',
+    question: 'What is the difference between positive and negative blood types?',
+    answer:
+      'The plus or minus sign shows whether your red blood cells carry a protein called the Rh factor. Positive means the Rh factor is present and negative means it is absent. This matters for transfusion, because Rh-negative patients should receive Rh-negative blood, while Rh-positive patients can receive either. It also matters during pregnancy, so ask a doctor what your Rh type means for you.',
+  },
+  {
+    id: 'understanding3',
+    question: 'What are the different components of blood?',
+    answer:
+      'Blood has four main parts. Red cells carry oxygen around the body, white cells fight infection, platelets help blood to clot, and plasma is the liquid that carries everything else. Donated blood can be given whole or separated into these parts, so one donation can help more than one patient. A doctor decides which part a patient needs.',
+  },
+  {
+    id: 'understanding4',
+    question: 'Why are some blood groups harder to find than others?',
+    answer:
+      'Some groups are simply less common, and AB negative is one of the rarest. O negative is in high demand because it can be given to almost anyone in an emergency, so hospitals use it quickly. How common each group is also differs from one population to another. Donated blood does not last long, so a steady supply from regular donors matters for every group. Ask your donation centre which groups are needed most.',
+  },
+  {
+    id: 'understanding5',
+    question: 'What makes someone a universal donor or recipient?',
+    answer:
+      'A universal red cell donor has O negative blood, which has no A, B or Rh markers, so it can be given to patients of any group in an emergency. A universal recipient has AB positive blood and can receive red cells from any group. For plasma it is the other way round, and AB donors are the universal plasma donors. Hospitals still match blood carefully, so a doctor always decides what is safe.',
+  },
+  {
+    id: 'understanding6',
+    question: 'Which blood groups can donate to and receive blood from other groups?',
+    answer:
+      'For red cells, O- can give to everyone, O+ to all positive types, A- to A and AB, A+ to A+ and AB+, B- to B and AB, B+ to B+ and AB+, AB- to AB+ and AB-, and AB+ only to AB+. Going the other way, AB+ can receive from every group, while O- can only receive from O-. Plasma follows the reverse pattern, so these rules are for red cells only. A hospital always tests the donor and patient blood before a transfusion, so follow your doctor’s advice.',
+  },
+]
+
+// Donating Blood
+const donatingBlood = [
+  {
+    id: 'donating1',
+    question: 'Who can donate blood?',
+    answer:
+      'Most people in good health can donate. You usually need to be between 18 and 65 years old and weigh at least 50 kg. You should feel well on the day and pass the health check and the haemoglobin test at the centre. The donation centre makes the final decision, so ask them if you are unsure.',
+  },
+  {
+    id: 'donating2',
+    question: 'What are the requirements for donating blood?',
+    answer:
+      'You need to be aged 18 to 65, weigh at least 50 kg and be in good health. The centre also tests your haemoglobin on the day, and the WHO minimums are 12.0 g/dl for women and 13.0 g/dl for men. You will answer some questions about your health and recent history, and it is important to answer honestly. Rules can differ slightly between centres, so confirm with the donation professional.',
+  },
+  {
+    id: 'donating3',
+    question: 'How often can someone donate blood?',
+    answer:
+      'Men can usually donate every 3 months (12 weeks) and women every 4 months (16 weeks). This gives the body enough time to rebuild its red cells and iron stores. If you have donated somewhere else recently, tell the staff. The donation centre will confirm when you can donate again.',
+  },
+  {
+    id: 'donating4',
+    question: 'Does donating blood have any side effects?',
+    answer:
+      'Most people feel fine after donating. Some feel light-headed, dizzy or tired, and a small bruise or soreness around the needle spot is common. Rarely, a person may faint, which is why you rest and have a drink afterwards. If you feel unwell for longer than expected, contact the centre or a doctor.',
+  },
+  {
+    id: 'donating5',
+    question: 'How much blood is collected during a donation?',
+    answer:
+      'About 450 ml of blood is collected, which is roughly one pint and less than a tenth of the blood in an adult body. The blood itself usually takes around 10 minutes to collect. The whole visit, including registration and health checks, often takes 30 to 45 minutes. Small samples are also taken for testing, and the centre follows its own guidelines on the exact amount.',
+  },
+  {
+    id: 'donating6',
+    question: 'Can I donate blood if I have a medical condition or take medication?',
+    answer:
+      'It depends on the condition and the medicine, so there is no single answer for everyone. Always be open about your health during the check at the donation centre. Some medical conditions and medications may make someone ineligible to donate blood. If you have an existing medical condition or take medication, consult your physician or a qualified blood donation professional before donating.',
+  },
+]
+
+// Preparing for Blood Donation
+const preparingToDonate = [
+  {
+    id: 'preparing1',
+    question: 'What should I do before donating blood?',
+    answer:
+      'Get a good night’s sleep and drink plenty of water on the day. Eat a healthy meal beforehand, with iron-rich foods such as beans, meat, fish or leafy greens. Wear a top with sleeves that roll up easily and bring any identification the centre asks for. If you feel unwell on the day, tell the staff and ask a doctor if you are unsure.',
+  },
+  {
+    id: 'preparing2',
+    question: 'What can I eat before and after donating blood?',
+    answer:
+      'Before donating, choose a balanced meal that is not too fatty, with foods rich in iron and protein such as beans, eggs, fish, lean meat and leafy greens. Fruit with vitamin C can also help the body use iron. After donating, have a snack and a drink, then keep eating iron-rich and protein-rich foods over the next few days to help your body replace the blood. If you have a health condition or special diet, check with a doctor or nutritionist.',
+  },
+  {
+    id: 'preparing3',
+    question: 'What should I avoid before donating blood?',
+    answer:
+      'Avoid fatty foods, alcohol and too much caffeine before donating, because they can affect how you feel or dry you out. Do not skip meals and avoid hard exercise just before your appointment. Do not donate if you have a fever, a cold or feel unwell. Tell the staff about any medicines you are taking, and ask a doctor if you are unsure.',
+  },
+  {
+    id: 'preparing4',
+    question: 'What should I do after donating blood?',
+    answer:
+      'Rest for 10 to 15 minutes and have a drink and a snack before you leave. Drink extra fluids for the rest of the day and keep the bandage on for several hours. Avoid heavy lifting and hard exercise for the rest of the day, and sit or lie down if you feel dizzy. If you still feel unwell afterwards, contact the centre or a doctor.',
+  },
+  {
+    id: 'preparing5',
+    question: 'How long does it take for the body to replace donated blood?',
+    answer:
+      'The liquid part of the blood, called plasma, is replaced within about a day. Platelets recover within a few days to a week, while red cells take around 4 to 6 weeks. This is why there is a gap between donations. Eating foods rich in iron and protein and drinking enough water helps, and a doctor can advise you if you stay tired.',
+  },
+]
+
+// Finding & Receiving Blood
+const findingBlood = [
+  {
+    id: 'finding1',
+    question: 'How do I find blood for someone in need?',
+    answer:
+      'You can request blood here on AfriPulse by searching for a facility in your state and city and making a request. You can also go to any facility that gives blood and find out from them directly. Availability can change quickly, so confirm with the facility before you travel. In an emergency, go to the nearest hospital, which can guide you on what to do next.',
+  },
+  {
+    id: 'finding2',
+    question: 'What information do I need when requesting blood?',
+    answer:
+      'You will need the patient’s blood group and Rh factor, for example A positive or O negative. It also helps to know which part of the blood is needed, such as whole blood, red cells, platelets or plasma. Have the patient’s details and the state and city of the facility ready too. The patient’s doctor or the hospital can tell you exactly what is required.',
+  },
+  {
+    id: 'finding3',
+    question: 'What happens when the required blood type is unavailable?',
+    answer:
+      'You will have to wait until the blood becomes available. Blood that does not match the patient must never be used, because it can cause a serious and dangerous reaction. While you wait, you can check other approved facilities near you, and the staff or the doctor can tell you what options the hospital has. Always follow the advice of the doctor looking after the patient.',
+  },
+  {
+    id: 'finding4',
+    question: 'Can family members donate blood for a patient?',
+    answer:
+      'Depending on the facility, family members can donate if they are a match for the patient. They must also pass the same health checks and eligibility rules as any other donor. Each facility has its own policy, so ask them first. Blood should never be bought or sold, and you should only use a recognised facility.',
+  },
+]
+
+// Blood Safety & Transfusion
+const bloodSafety = [
+  {
+    id: 'safety1',
+    question: 'How is donated blood tested before transfusion?',
+    answer:
+      'After a donation, the blood is tested to find its blood group and Rh type. It is also screened for infections, and only blood that passes every test is released for use. Before a transfusion, the hospital matches the patient’s blood with the donor blood to make sure they are compatible. The facility or your doctor can explain the tests they carry out.',
+  },
+  {
+    id: 'safety2',
+    question: 'Is donated blood screened for infections?',
+    answer:
+      'Yes. The World Health Organization says all donated blood should be screened for HIV, hepatitis B, hepatitis C and syphilis. Depending on the country, other infections may also be tested for. Blood that tests positive is not used, and the donor is told. Ask the facility which tests it carries out if you want to know more.',
+  },
+  {
+    id: 'safety3',
+    question: 'Is receiving a blood transfusion safe?',
+    answer:
+      'A blood transfusion is a common and life-saving treatment, and it is generally safe when the blood is screened and matched to the patient. Most reactions are mild, such as a fever, chills or itching, and the medical team watches the patient closely and can treat them. Serious problems are rare. Your doctor can explain the benefits and risks for your own situation.',
+  },
+  {
+    id: 'safety4',
+    question: 'How long can donated blood be stored?',
+    answer:
+      'It depends on the part of the blood. Red cells can be kept refrigerated for up to 42 days, while platelets last only about 5 to 7 days. Plasma can be frozen and kept for up to a year. Whole blood keeps for around 3 to 5 weeks, depending on the preservative used. Because blood does not last long, regular donors are always needed.',
+  },
+]
+
+// Which list belongs to which section (the keys match the ids in sections)
+const questionLists = {
+  understanding: understandingBlood,
+  donating: donatingBlood,
+  preparing: preparingToDonate,
+  finding: findingBlood,
+  safety: bloodSafety,
+}
+
+// One question row: the question, an arrow, and the answer when open
+const FaqItem = ({ question, answer, isOpen, onToggle }) => {
+  return (
+    <div className={isOpen ? 'faqItem faqItemOpen' : 'faqItem'}>
+      <button className='faqQuestion' type='button' onClick={onToggle} aria-expanded={isOpen}>
+        <span className='faqQuestionText'>{question}</span>
+        <FaChevronDown className={isOpen ? 'faqArrow faqArrowOpen' : 'faqArrow'} />
+      </button>
+      <div className='faqAnswerWrap'>
+        <div className='faqAnswerInner'>
+          <p className='faqAnswer' aria-hidden={!isOpen}>{answer}</p>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 const Faq = () => {
   
-  const { setvisibility } = useContext(DataContext)
+  const [activeSectionId, setActiveSectionId] = useState(sections[0].id)
+  const [openQuestionId, setOpenQuestionId] = useState(questionLists[sections[0].id][0].id)
 
-  const [open1, setopen1] = useState(false)
-  const [open2, setopen2] = useState(false)
-  const [open3, setopen3] = useState(false)
-  const [open4, setopen4] = useState(false)
-  const [open5, setopen5] = useState(false)
-  const [open6, setopen6] = useState(false)
-  const [open7, setopen7] = useState(false)
+  // The list's real height, so the box around it can slide between sizes
+  const listRef = useRef(null)
+  const [listHeight, setListHeight] = useState('auto')
 
-  const changeit = async (e, open, setopen) =>{
-    e.preventDefault()
-    if (open === true){
-      setopen(false)
-    }
-    else{
-      setopen(true)
-    }
+  useLayoutEffect(() => {
+    const list = listRef.current
+    const observer = new ResizeObserver(() => setListHeight(list.offsetHeight))
+    observer.observe(list)
+    return () => observer.disconnect()
+  }, [])
+
+  const activeSection = sections.find((section) => section.id === activeSectionId)
+  const activeQuestions = questionLists[activeSectionId]
+
+  // Picking a section opens its first question
+  const chooseSection = (id) => {
+    setActiveSectionId(id)
+    setOpenQuestionId(questionLists[id][0].id)
   }
 
+  // Only one question is open at a time (click the open one to close it)
+  const toggleQuestion = (id) => {
+    setOpenQuestionId(openQuestionId === id ? '' : id)
+  }
 
   return (
-    <div className='Faq' onClick={setvisibility(false)}>
-      <div className='backgroundspread'>
-        <div className='wave4'>
-          <div className='bg4'></div>
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave3'>
-          <div className='bg3'></div>
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave2'>
-          <div className='bg2'></div>          
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave1'>
-          <div className='bg1'></div>
-        </div>
-      </div>
-      <h1 className={'faqhead'}>Frequently Asked Questions</h1>
-      <h1 className={'faqdesc'}>Dispel your doubts related to blood, donations and Afripulse</h1>
-      <div className='questionwrapper'>
-        <ul>
-          <div className='qnawrap'>
-            <li>  
-              <p className={'question'} >Who can donate blood<button type='submit' className={!open1 ? 'ansbutton1' : 'ansbuttonopen1'}  onClick={(e)=>changeit(e, open1, setopen1)}>^</button></p>
-              
-              <p className={open1 ? 'answer1' : 'nanswer1'} >
-                Most people can give blood if they are in good health, if you are aged between 18 and 65 and weigh at least 50 kg. You cannot donate if you have a cold, flu, sore throat, cold sore, stomach bug or any other infection. If you have recently had a tattoo or body piercing you cannot donate for 6 months from the date of the procedure. If you have visited the dentist for a minor procedure you must wait 24 hours before donating. A test will be administered at the donation site.
-                <p>For more information, click <a className='wholink' href='https://www.who.int/campaigns/world-blood-donor-day/2018/who-can-give-blood#:~:text=Below%20are%20some%20basic%20eligibility,that%20appropriate%20consent%20is%20obtained.' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>    
-          </div>   
-          <div className='qnawrap'>
-            <li>
-              <p className={'question'} >How long do i wait after donating to donate again<button type='submit' className={!open2 ? 'ansbutton2' : 'ansbuttonopen2'}  onClick={(e)=>changeit(e, open2, setopen2)}>^</button></p>              
-              <p className={open2 ? 'answer2' : 'nanswer2'} >
-                <p>How often can I donate blood? You must wait at least eight weeks (56 days) between donations of whole blood and 16 weeks (112 days) between Power Red donations. Whole blood donors can donate up to 6 times a year. Platelet apheresis donors may give every 7 days up to 24 times per year.</p>
-                <p>You must wait a minimum of 56 days between whole blood donations. You must wait at least 7 days after donating blood before you can donate platelets. After an automated double red cell collection, you must wait 112 days before donating again.</p>
-                <p>You can donate platelets once in a seven day period and up to 24 times a year. You must wait at least 7 days after donating platelets before donating whole blood. After an automated double red cell collection, you must wait 112 days before donating again.
-                In any eight (8) week period, you can make one blood donation and one platelet donation or six (6) platelet donations.</p>
-              </p>
-            </li>   
+    <div className='Faq'>
+      <Header/>
+      <div className='faqLayout'>
+        {/* Left side: title, section selector, contact link, image */}
+        <Reveal className='faqLeft'>
+          <h1 className='faqTitle'>Frequently Asked Questions</h1>
+
+          <div className='faqSections'>
+            {sections.map((section) => (
+              <button
+                key={section.id}
+                type='button'
+                className={section.id === activeSectionId ? 'faqSectionBtn faqSectionBtnActive' : 'faqSectionBtn'}
+                onClick={() => chooseSection(section.id)}
+              >
+                <FaRegCircle className={section.id === activeSectionId ? 'faqCircleNotch activeNotch' : 'faqCircleNotch'}/>
+                {section.name}
+              </button>
+            ))}
           </div>
-          <div className='qnawrap'>     
-            <li>
-              <p className={'question'} >what are the precautions to take before donation<button type='submit' className={!open3 ? 'ansbutton3' : 'ansbuttonopen3'}  onClick={(e)=>changeit(e, open3, setopen3)}>^</button></p>              
-              <p className={open3 ? 'answer3' : 'nanswer3'} >
-                <p className='instructcontent'>- Drink plenty of water. Before you donate, drink at least 16 ounces of water for the best blood donation experience. </p>
-                <p className='instructcontent'>-  Avoid foods high in fat, like fries or ice cream. Donating blood can make your iron level drop—you can prepare your body by eating foods rich in iron and vitamin C before you donate.</p>
-                <p className='instructcontent'>- Abstain from alcohol and some medications like aspirin, blood thinners (such as Coumadin, Heparin, Lovenox, Warfarin) or bovine insulin</p>
-                <p className='instructcontent'>- We recommend that you have a full night’s sleep of between 7 and 9 hours the night before your donation.</p>
-                <p className='instructcontent'>- Avoid doing any vigorous exercise or heavy lifting the day of your donation.</p>
-                <p>For more information, click <a className='wholink' href='https://www.redcrossblood.org/donate-blood/blood-donation-process/before-during-after.html' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>  
+
+          <p className='faqMore'>
+            Still have questions? <Link className='faqMoreLink' to='/contact'>Ask us personally</Link>
+          </p>
+
+          {/* <div className='faqImageBox'>
+            <img className='faqImage' src='' alt='' />
+          </div> */}
+        </Reveal>
+
+        {/* Right side: chosen section name and its questions */}
+        <ReverseReveal className='faqRight'>
+          <h2 className='faqSectionName'>
+            {activeSection.name}
+            <span key={activeSection.id} className='faqSectionNameBorder'></span>
+          </h2>
+          <div className='faqListBox' style={{ height: listHeight }}>
+            <div className='faqList' ref={listRef}>
+              {activeQuestions.map((item) => (
+                <FaqItem
+                  key={item.id}
+                  question={item.question}
+                  answer={item.answer}
+                  isOpen={openQuestionId === item.id}
+                  onToggle={() => toggleQuestion(item.id)}
+                />
+              ))}
+            </div>
           </div>
-          <div className='qnawrap'>     
-            <li>
-              <p className={'question'} >What should i do after donating blood<button type='submit' className={!open4 ? 'ansbutton4' : 'ansbuttonopen4'}  onClick={(e)=>changeit(e, open4, setopen4)}>^</button></p>              
-              <p className={open4 ? 'answer4' : 'nanswer4'} >
-                <p className='instructcontent'>- keep the pressure dressing on your arm for about 30 minutes after you have given blood, and the plaster on for 6 hours</p>
-                <p className='instructcontent'>- Drink plenty of water to rehydrate</p>
-                <p className='instructcontent'>- Sit/lay down if you feel dizzy or lightheaded</p>
-                <p className='instructcontent'>- Eat iron rich foods to replenish lost iron content in the body. Iron supplements and/or iron rich foods are highly recomended</p>
-                <p className='instructcontent'>- Avoid consuming alcoholic beverages</p>
-                <p className='instructcontent'>- avoid having a hot bath after you have given blood</p>
-                <p className='instructcontent'>- Avoid rigorous exercises for at least 24-48 hours</p>
-              </p>
-            </li>  
-          </div> 
-          <div className='qnawrap'>     
-            <li>
-              <p className={'question'} >What are the restrictions on blood donation<button type='submit' className={!open5 ? 'ansbutton5' : 'ansbuttonopen5'}  onClick={(e)=>changeit(e, open5, setopen5)}>^</button></p>              
-              <p className={open5 ? 'answer5' : 'nanswer5'} >
-                <p className='instructcontent'>The following qualities may disqualify you from donating blood: </p>
-                <p className='instructcontent'>- Have ever had a positive test for HIV/AIDS or Have ever injected recreational drugs.</p>
-                <p className='instructcontent'>- Most medications will not disqualify you from donating blood, but may require a waiting period after your final dose.</p>
-                <p className='instructcontent'>- If you got a tattoo in the last three months, it is completely healed, and was applied by a state-regulated facility, which uses sterile needles and fresh ink—and you meet all blood donor eligibility requirements—you can donate blood!</p>
-                <p className='instructcontent'>- Following pregnancy, the deferral period should last as many months as the duration of the pregnancy. It is not advisable to donate blood while breast-feeding.</p>
-                <p className='instructcontent'>For more information on qualifying and disqualifying qualities, click <a href='https://www.redcrossblood.org/donate-blood/how-to-donate/eligibility-requirements.html' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>  
-          </div> 
-          <div className='qnawrap'>   
-            <li>
-              <p className={'question'} >What does it mean to have a rare blood type<button type='submit' className={!open6 ? 'ansbutton6' : 'ansbuttonopen6'}  onClick={(e)=>changeit(e, open6, setopen6)}>^</button></p>              
-              <p className={open6 ? 'answer6' : 'nanswer6'} >
-                Every person has an ABO and rhesus blood group: i.e. group A, B, AB, or O and RhD negative or RhD positive. Occasionally, people have an unusual, specific red cell antigen. Alternatively, some individual's red cells lack an antigen which is common to most people. This would be recognised as a “rare” blood type. Some patients have antibodies against a specific blood type and in these circumstances it may be difficult to find blood from a regular blood donor which is compatible with that of the rare type of the patient.
-                <p>For more information, click <a className='wholink' href='https://www.redcrossblood.org/donate-blood/dlp/rare-donors.html#:~:text=Rare%20Blood%20Donor&text=Your%20blood%20type%20is%20present,missing%20a%20combination%20of%20antigens.' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>  
-          </div>   
-          <div className='qnawrap'>      
-            <li> 
-              <p className={'question'} >What can i donate besides blood<button type='submit' className={!open7 ? 'ansbutton7' : 'ansbuttonopen7'}  onClick={(e)=>changeit(e, open7, setopen7)}>^</button></p>              
-              <p className={open7 ? 'answer7' : 'nanswer7'} >
-                Blood contains several components, including red cells, platelets and plasma which can be donated individually.
-                <p className='instructcontent'>- During a whole blood donation, you typically donate a pint (about a half liter) of whole blood.</p>
-                <p className='instructcontent'>- During plateletpheresis, only platelets are collected. Platelets help blood to clot and are commonly given to people with cancer or people having major surgery.</p>
-                <p className='instructcontent'>- During plasmapheresis, only the liquid portion of the blood (plasma) is collected. Plasma is commonly given to people in emergency and trauma situations to help stop bleeding.</p>
-                <p className='instructcontent'>- During double red blood cell donation, two units of red blood cells are collected. Red blood cells carry oxygen to all parts of the body. Red blood cells are typically given to people with sickle cell anemia or significant blood loss due to trauma or surgery.</p>
-                <p>For more information, click <a className='wholink' href='https://www.mayoclinic.org/blood-donor-program/plasma-platelet-donations#:~:text=You%20may%20choose%20to%20give,blood%20cells%20or%20plasma%20donations.' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>    
-          </div>   
-          <div className='qnawrap'>      
-            <li> 
-              <p className={'question'} >What can i donate besides blood<button type='submit' className={!open7 ? 'ansbutton7' : 'ansbuttonopen7'}  onClick={(e)=>changeit(e, open7, setopen7)}>^</button></p>              
-              <p className={open7 ? 'answer7' : 'nanswer7'} >
-                Blood contains several components, including red cells, platelets and plasma which can be donated individually.
-                <p className='instructcontent'>- During a whole blood donation, you typically donate a pint (about a half liter) of whole blood.</p>
-                <p className='instructcontent'>- During plateletpheresis, only platelets are collected. Platelets help blood to clot and are commonly given to people with cancer or people having major surgery.</p>
-                <p className='instructcontent'>- During plasmapheresis, only the liquid portion of the blood (plasma) is collected. Plasma is commonly given to people in emergency and trauma situations to help stop bleeding.</p>
-                <p className='instructcontent'>- During double red blood cell donation, two units of red blood cells are collected. Red blood cells carry oxygen to all parts of the body. Red blood cells are typically given to people with sickle cell anemia or significant blood loss due to trauma or surgery.</p>
-                <p>For more information, click <a className='wholink' href='https://www.mayoclinic.org/blood-donor-program/plasma-platelet-donations#:~:text=You%20may%20choose%20to%20give,blood%20cells%20or%20plasma%20donations.' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>    
-          </div>   
-          <div className='qnawrap'>      
-            <li> 
-              <p className={'question'} >What can i donate besides blood<button type='submit' className={!open7 ? 'ansbutton7' : 'ansbuttonopen7'}  onClick={(e)=>changeit(e, open7, setopen7)}>^</button></p>              
-              <p className={open7 ? 'answer7' : 'nanswer7'} >
-                Blood contains several components, including red cells, platelets and plasma which can be donated individually.
-                <p className='instructcontent'>- During a whole blood donation, you typically donate a pint (about a half liter) of whole blood.</p>
-                <p className='instructcontent'>- During plateletpheresis, only platelets are collected. Platelets help blood to clot and are commonly given to people with cancer or people having major surgery.</p>
-                <p className='instructcontent'>- During plasmapheresis, only the liquid portion of the blood (plasma) is collected. Plasma is commonly given to people in emergency and trauma situations to help stop bleeding.</p>
-                <p className='instructcontent'>- During double red blood cell donation, two units of red blood cells are collected. Red blood cells carry oxygen to all parts of the body. Red blood cells are typically given to people with sickle cell anemia or significant blood loss due to trauma or surgery.</p>
-                <p>For more information, click <a className='wholink' href='https://www.mayoclinic.org/blood-donor-program/plasma-platelet-donations#:~:text=You%20may%20choose%20to%20give,blood%20cells%20or%20plasma%20donations.' target="_blank" rel="noopener noreferrer">Here</a></p>
-              </p>
-            </li>    
-          </div>   
-        </ul>
+        </ReverseReveal>
       </div>
+      <Footer/>
     </div>
   )
 }

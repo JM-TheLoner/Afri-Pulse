@@ -188,7 +188,6 @@ body::-webkit-scrollbar {
 .homeSectionThreeLink:focus-visible{
   gap: 10px;
   color: #ffffff;
-  transform: translateY(-1px);
 }
 .homeSectionThreeArrow{
   height: 13px;
@@ -307,10 +306,13 @@ body::-webkit-scrollbar {
 }
 .homeSectionFourButton:hover,
 .homeSectionFourButton:focus-visible{
-  background: #ab0000;
+  background: #8a0000;
   color: #ffffff;
-  transform: translateY(-1px);
   box-shadow: 0 5px 9px -5px rgba(225, 10, 45, 0.9);
+  outline: none;
+}
+.homeSectionFourButton:active{
+  transform: scale(0.98);
 }
 .homeSectionFourButtonOff{
   opacity: 0.5;
@@ -471,9 +473,13 @@ body::-webkit-scrollbar {
 }
 .homeSectionSixButton:hover,
 .homeSectionSixButton:focus-visible{
-  background: #ab0000;
+  background: #8a0000;
   color: #ffffff;
   box-shadow: 0 5px 9px -5px rgba(225, 10, 45, 0.9);
+  outline: none;
+}
+.homeSectionSixButton:active{
+  transform: scale(0.98);
 }
 .homeSectionSixArrow{
   height: 13px;

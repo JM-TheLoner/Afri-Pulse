@@ -19,7 +19,6 @@ body::-webkit-scrollbar {
   -ms-overflow-style: none;
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
   transition: 250ms ease-in-out;
 }
 
@@ -27,7 +26,7 @@ body::-webkit-scrollbar {
   width: 100%;
   max-width: 1400px;
   padding: 65px 20px 15px 20px;
-  margin: 0 auto;
+  margin: auto;
   display: grid;
   grid-template-columns: 450px 1fr;
   gap: 55px;

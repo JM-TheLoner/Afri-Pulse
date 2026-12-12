@@ -1,247 +1,162 @@
 import '../Stylesheets/Contact.css'
-import email from '../Assets/email.png'
-import lov from '../Assets/lov.png'
-import soc from '../Assets/soc.png'
-import phone from '../Assets/phone.png'
-import { useEffect, useState, useContext } from 'react'
-import DataContext from '../Context/DataContext'
+import Header from './Layout/Header'
+import Footer from './Layout/Footer'
+import Reveal from './Effects/Reveal'
+import ReverseReveal from './Effects/ReverseReveal'
+import { useRef, useState } from 'react'
+import emailjs from '@emailjs/browser'
+import { FaFacebookF, FaInstagram, FaXTwitter, FaLinkedinIn } from 'react-icons/fa6'
 
+const SERVICE_ID = ''
+const TEMPLATE_ID = ''
+const PUBLIC_KEY = ''
+
+const socials = [
+  { name: 'Facebook', icon: FaFacebookF, username: 'Test Link', href: '' },
+  { name: 'Instagram', icon: FaInstagram, username: 'Test_Link', href: '' },
+  { name: 'X', icon: FaXTwitter, username: 'TestLink01', href: '' },
+  { name: 'LinkedIn', icon: FaLinkedinIn, username: 'Link Test', href: '' },
+]
+
+const emailLooksRight = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 
 const Contact = () => {
-  const { setvisibility, navigate, locationDataobj } = useContext(DataContext)
+  const form = useRef()
 
-  const[fullname, setfullname] = useState('')
-  const[contactemail, setcontactemail] = useState('')
-  const[contactaddress, setcontactaddress] = useState('')
-  const[message, setmessage] = useState('')
-  const[nofullname, setnofullname] = useState(false)
-  const[nocontactemail, setnocontactemail] = useState(false)
-  const[nocontactaddress, setnocontactaddress] = useState(false)
-  const[nomessage, setnomessage] = useState(false)
-  const[openlocs, setopenlocs] = useState(false)
+  const [fromName, setFromName] = useState('')
+  const [fromEmail, setFromEmail] = useState('')
+  const [message, setMessage] = useState('')
+  // formError: '' | 'empty' | 'email'  (problem with the fields)
+  const [formError, setFormError] = useState('')
+  // sendState: '' | 'sending' | 'sent' | 'failed'  (result of sending)
+  const [sendState, setSendState] = useState('')
 
-
-  useEffect(()=>{
-    window.scrollTo(0,0)
- }, [])
-
- const fullnamer= () => {
-  setnofullname(true)
-} 
- const emailer= () => {
-  setnocontactemail(true)
-} 
- const addresser= () => {
-  setnocontactaddress(true)
-} 
- const messager= () => {
-  setnomessage(true)
-} 
-
- const handleContact = async (e) => { 
-  e.preventDefault()
-  setnofullname(false)
-  setnocontactaddress(false)
-  setnocontactemail(false)
-  setnomessage(false)
-
-  if (!fullname || !contactaddress || !contactemail || !message){
-    alert(`All Fields Required`)
+  // Typing clears the old messages
+  const clearNotes = () => {
+    if (formError) setFormError('')
+    if (sendState === 'sent' || sendState === 'failed') setSendState('')
   }
 
-  if (!fullname){
-      fullnamer()
-  }
-  if (!contactaddress){
-      addresser()
-  }
-  if (!contactemail){
-      emailer()
-  }
-  if (!message){
-      messager()
-  }
-  if (fullname && contactaddress && contactemail && message){
-    setfullname('')
-    setcontactaddress('')
-    setcontactemail('')
-    setmessage('')
-    console.log(`Full Name: ${fullname}`)
-    console.log(`Email: ${contactemail}`)
-    console.log(`Address: ${contactaddress}`)
-    console.log(`Message: ${message}`)
-    navigate('/contacted')
-  }
-}
-const changeit = async (e, open, setopen) =>{
-  e.preventDefault()
-  if (open === true){
-    setopen(false)
-  }
-  else{
-    setopen(true)
-  }
-}
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (sendState === 'sending') return
 
-  return ( 
-    <div className='Contact' onClick={setvisibility(false)}>
-      <div className='backgroundspread'>
-        <div className='wave4'>
-          <div className='bg4'></div>
-        </div>  
-      </div> 
-      <div className='backgroundspread'>
-        <div className='wave3'>
-          <div className='bg3'></div>
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave2'>
-          <div className='bg2'></div>          
-        </div>
-      </div>
-      <div className='backgroundspread'>
-        <div className='wave1'>
-          <div className='bg1'></div>
-        </div>
-      </div>
-      <div className='contactleft'>
-        <div className='contacttext'>
-          <p className='contacthead'>Contact Us</p>
-          <p className='contactbody'>Trying to donate some blood, or do you just want to find out about blood donation? Reach out to us and we'll tell you everything you want to know.</p>
-        </div>
-        <div className='contactsameline'>
-          <img src={lov} className="ogo1" alt="logo" />
-          <figcaption className='ImgTag'>
-            <a
-              className="loc"
-              href="https://github.com/dashboard"
-              target="_blank"
-              rel="noopener noreferrer"
-              >
-              <div className={'holes'}>
-                <p className='line1'>Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem Ipsum Lorem</p>
-              </div>
-            </a>
-          </figcaption> 
-        </div>
-        <div className='contactsameline'>
-          <img src={phone} className="ogo2" alt="logo" />
-          <figcaption className='ImgTag'>
-            <div className={'phone1'}>
-              <p>+234 809 864 6023</p>
-              <p>+234 802 923 7128</p>
-            </div>
-          </figcaption>
-        </div>
-        <div className='contactsameline'>
-          <img src={email} className="ogo3" alt="logo" />
-          <figcaption className='ImgTag'>
-            <p className={'email'}>AfriPulseHub@gmail.com</p>
-          </figcaption>
-        </div>
-        <div>
-          <p className={'soc1'}>Social Media</p>
-          <div className='contactsamelinesocs'>
-            <a
-                className="loc"
-                href="https://github.com/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={soc} className="social1" alt="logo" />
-              </a>
-            <a
-                className="loc"
-                href="https://github.com/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={soc} className="social2" alt="logo" />
-              </a>
-            <a
-                className="loc"
-                href="https://github.com/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={soc} className="social3" alt="logo" />
-              </a>
-            <a
-                className="loc"
-                href="https://github.com/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={soc} className="social4" alt="logo" />
-              </a>
-            <a
-                className="loc"
-                href="https://github.com/dashboard"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <img src={soc} className="social5" alt="logo" />
-              </a>
-          </div>
+    // Check the fields first
+    if (!fromName.trim() || !fromEmail.trim() || !message.trim()) {
+      setFormError('empty')
+      setSendState('')
+      return
+    }
+    if (!emailLooksRight(fromEmail.trim())) {
+      setFormError('email')
+      setSendState('')
+      return
+    }
 
-        </div>
-        <div className='locationwrap'>     
-          <p className='locationlistopener' >See all our locations<button type='submit' className={!openlocs ? 'ansbuttonlocs' : 'ansbuttonopenlocs'}  onClick={(e)=>changeit(e, openlocs, setopenlocs)}>^</button></p>              
-          <p className={openlocs ? 'answerloc' : 'nanswerloc'} >
-            {locationDataobj.map((location)=>(
-            <p className='loccontent'>{location.address}, {location.name}</p>
-            ))}                
+    setFormError('')
+    setSendState('sending')
+    try {
+      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, { publicKey: PUBLIC_KEY })
+      setFromName('')
+      setFromEmail('')
+      setMessage('')
+      setSendState('sent')
+    } catch (error) {
+      console.log('FAILED...', error)
+      setSendState('failed')
+    }
+  }
+
+  // The one line under the button
+  let note = ''
+  let noteClass = 'contactNote'
+  if (formError === 'empty') {
+    note = 'Please fill in all fields'
+    noteClass = 'contactNote contactNoteBad'
+  } else if (formError === 'email') {
+    note = 'Please enter a valid email'
+    noteClass = 'contactNote contactNoteBad'
+  } else if (sendState === 'sent') {
+    note = 'Message sent'
+    noteClass = 'contactNote contactNoteGood'
+  } else if (sendState === 'failed') {
+    note = 'Something went wrong, please try again'
+    noteClass = 'contactNote contactNoteBad'
+  }
+
+  return (
+    <div className='Contact'>
+      <Header/>
+      <div className='contactLayout'>
+        {/* Left side: heading and text */}
+        <Reveal className='contactLeft'>
+          <h1 className='contactTitle'>
+            <span className='contactTitleLine'>Let's</span>
+            <span className='contactTitleLine'>Work</span>
+            <span className='contactTitleLine'>Together</span>
+          </h1>
+          <p className='contactText'>
+            Have a question, need assistance, or want to share something with us? We're always happy to hear from you.
           </p>
-        </div>
-      </div>
-      <div className='contactwrapper'>
-        <div className='getin'><h1 className={'right1'}>Get In </h1><h2 className={'right2'}>Touch</h2></div>        
-        <h2 className={'right3'}>We'd Love To Hear From You!</h2>
-        <div className='contactsameline'>
-          <h1 className='fullnameText'>Full Name</h1>
-          <h1 className='contactemailText'>Email</h1>
-        </div>
-        <div className='contactsameline'>
-          <div className={!nofullname ? 'fullnameinputBox' : 'fullnameinputBoxred'}>
-            <input
-            type='text'
-            placeholder=''
-            required
-            value={fullname}
-            onChange={(e)=>{setfullname(e.target.value)}}/>
-          </div>
+          <p className='contactText'>
+            Whether you're looking for blood, interested in donating, representing a facility, or simply want to learn more, feel free to reach out.
+          </p>
+        </Reveal>
 
-          <div className={!nocontactemail ? 'contactemailinputBox' : 'contactemailinputBoxred'}>
-            <input
-            type='email'
-            placeholder='example@untitled.com'
-            required
-            value={contactemail}
-            onChange={(e)=>{setcontactemail(e.target.value)}}/>
-          </div>
-        </div>
-        <h1 className='contactaddressText'>Address</h1>
-        <div className={!nocontactaddress ? 'contactaddressinputBox' : 'contactaddressinputBoxred'}>
-            <input
-            type='text'
-            placeholder=''
-            required
-            value={contactaddress}
-            onChange={(e)=>{setcontactaddress(e.target.value)}}/>
-        </div>
-
-        <h1 className='messageText'>Your Message</h1>
-        <div className={!nomessage ? 'messageinputBox' : 'messageinputBoxred'}>
+        {/* Right side: form and social links */}
+        <ReverseReveal className='contactRight'>
+          <form className='contactForm' ref={form} onSubmit={handleSubmit} noValidate>
+            <div className='contactRow'>
+              <input
+                className={formError === 'empty' && !fromName.trim() ? 'contactInput contactInputBad' : 'contactInput'}
+                type='text'
+                name='from_name'
+                placeholder='Enter your name'
+                value={fromName}
+                onChange={(e) => { setFromName(e.target.value); clearNotes() }}
+              />
+              <input
+                className={(formError === 'empty' && !fromEmail.trim()) || formError === 'email' ? 'contactInput contactInputBad' : 'contactInput'}
+                type='email'
+                name='from_email'
+                placeholder='Email'
+                value={fromEmail}
+                onChange={(e) => { setFromEmail(e.target.value); clearNotes() }}
+              />
+            </div>
             <textarea
-            type='text'
-            placeholder='Type Your Message Here'
-            required
-            value={message}
-            onChange={(e)=>{setmessage(e.target.value)}}/>
-        </div>
-        <button type='submit' className='contactbutton' onClick={(e)=>{handleContact(e)}}>Submit</button> 
+              className={formError === 'empty' && !message.trim() ? 'contactInput contactArea contactInputBad' : 'contactInput contactArea'}
+              name='message'
+              placeholder='Message'
+              value={message}
+              onChange={(e) => { setMessage(e.target.value); clearNotes() }}
+            ></textarea>
+
+            <button className='contactSubmit' type='submit' disabled={sendState === 'sending'}>
+              {sendState === 'sending' ? 'Sending...' : 'Submit'}
+            </button>
+            <p className={noteClass}>{note}</p>
+          </form>
+
+          <div className='contactFollow'>
+            <h2 className='contactFollowTitle'>Follow Us</h2>
+            <div className='contactSocials'>
+              {socials.map((social) => {
+                const Icon = social.icon
+                return (
+                  <div className='contactSocialItem' key={social.name}>
+                    <Icon className='contactSocialIcon' aria-hidden='true' />
+                    <a className='contactSocialLink' href={social.href} target='_blank' rel='noreferrer'>
+                      {social.username}
+                    </a>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        </ReverseReveal>
       </div>
+      <Footer/>
     </div>
   )
 }

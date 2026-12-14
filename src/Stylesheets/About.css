@@ -1,452 +1,549 @@
-.About{
-  background-color: rgb(255, 212, 212);
-    flex-grow: 1;
-    padding: 1rem;
-    min-height: 90vh;
-    justify-content: center;
-    align-items: center;
-    padding-bottom: 20px;
+body::-webkit-scrollbar {
+  display: none;
 }
 
-  .textbox{
-    text-align: center;
-    align-items: center;
-    justify-content: center;
-    width: 85%;
-    margin-left: 5%;
-  }
+/* About page */
+.About,
+.About * {
+  box-sizing: border-box;
+}
 
-  .story{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin-top:0.2em;
-    margin-bottom: 20px; 
-    font-size:3em;
-    color:#000000;
-  }  
-  
-  .dstory{
-    font-family:'Times New Roman', Times, serif;
-    margin-top: 0.2em;
-    margin-bottom: 20px;
-    font-size:3em;
-    color:#b8b8b8
-  }  
-
-  .para1{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    text-align: center;
-    font-size: 20px;
-    color:#000000;
-  }
-
-  .dpara1{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-
-
-  .para2{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000;
-    position: relative;
-  }
-
-  .dpara2{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    margin-bottom: 20px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-    position: relative;
-  }
-
-  .aboutimage{
-    margin-top: -16em;
-    margin-bottom: -18em;
-    height: 65em;
-    pointer-events: none;
-    transform: rotate(90deg);
-  }
-
-  .hours{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin-top:1em;
-    margin-bottom: 5px; 
-    font-size:2.5em;
-    color:#000000;
-    position: relative;
-  }
-
-  .dhours{    
-    font-family:'Times New Roman', Times, serif;
-    margin-top: 1em;
-    margin-bottom: 5px;
-    font-size:2.5em;
-    position: relative;
-    color:#b8b8b8
-  }
-
-  .day1{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000
-  }
-  
-  .dday1{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-left: 5%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-  .day2{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000
-  }
-  
-  .dday2{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-  .day3{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000
-  }
-  
-  .dday3{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-  .day4{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000
-  }
-  
-  .dday4{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-  .day5{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#000000
-  }
-  
-  .dday5{
-    font-family:'Times New Roman', Times, serif;
-    width: 90%;
-    margin-bottom: 5px;
-    text-align: center;
-    font-size: 20px;
-    color:#b8b8b8;
-  }
-  
-  .clientelle{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin-top:1em;
-    margin-bottom: 5px; 
-    font-size:2.5em;
-    position: relative;
-    color:#000000
-  }
-  .dclientelle{
-    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    margin-top:1em;
-    margin-bottom: 5px; 
-    font-size:2.5em;
-    color:#b8b8b8;
-    position: relative;
-  }
-
-.aboutlocations{
+.About {
+  width: 100%;
+  background-color: #050b1a;
+  /* font family will be chosen later */
+  color: #f4f5f9;
   display: flex;
-  position: relative;
+  flex-direction: column;
+  background-image: linear-gradient(90deg, rgba(5, 11, 26, 0.92) 0%, rgba(5, 11, 26, 0.65) 25%, rgba(5, 11, 26, 0) 85%), url('../Assets/images/aboutPageBg.png');
+  background-size: cover;
+  background-position: center;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: 150ms ease-in-out 0ms;
 }
-.abloc{
-  margin-left: 0.6em;
+
+.aboutInner {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 15px 15px 25px 15px;
+}
+
+/* Shared text */
+.aboutEyebrow {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f23333;
+  text-align: left;
+}
+
+.aboutLabel {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #f23333;
+  text-align: left;
+}
+
+.aboutAccent {
+  color: #e10a0a;
+}
+
+.aboutCenter {
   text-align: center;
-  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  cursor: pointer;
+}
+
+.aboutCenterTitle {
+  margin: 0 0 15px;
+  font-size: 45px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #f4f5f9;
+  text-align: center;
+}
+
+.aboutLeftTitle {
+  margin: 10px 0 10px;
+  max-width: 720px;
+  font-size: 35px;
+  line-height: 1.15;
+  font-weight: 700;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.aboutIntro {
+  margin: 0 0 20px;
+  max-width: 850px;
+  font-size: 15px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.aboutIntroCenter {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Cards (sections two, four and five) */
+.aboutCard {
+  background-color: #0a1a389d;
+  border: 1px solid #12244a;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: 150ms ease-in-out;
+}
+.aboutCardFour {
+  border-radius: 12px;
+  padding: 20px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: 150ms ease-in-out;
+}
+
+.aboutCardHeading {
+  margin: 0 0 14px;
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 600;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.aboutCardText {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.aboutCardText:last-child {
+  margin-bottom: 0;
+}
+
+.aboutIconCircle {
+  width: 32px;
+  height:32px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background-color: #f4f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aboutIcon {
+  font-size: 20px;
+  color: #050b1a;
+}
+
+.aboutCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  width: 90%;
+  justify-self: center;
+}
+.aboutCardsGridFour {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+
+/* Section one */
+.aboutSectionOne {
+  background-color: #050b1ad3;
+  background-image: radial-gradient(ellipse at 30% 0%, rgba(59, 140, 255, 0.35), transparent 70%);
+}
+
+.aboutOneGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+  padding-top: 100px;
+  padding-bottom: 50px;
+}
+
+.aboutEyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.aboutEyebrowRow .aboutEyebrow {
+  margin: 0;
+}
+
+.aboutEyebrowLine {
+  width: 50px;
+  height: 1.5px;
+  background-color: #2a0aff;
+}
+
+.aboutHeroTitle {
+  margin: 0;
+  font-size: 65px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.aboutOneText {
+  margin: 0;
+  padding-top: 0px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+/* Section two */
+.aboutSectionTwo {
+  background-color: #050b1ad3;
+}
+
+.aboutTwoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.aboutCardProblem {
+  border-top: 3px solid #e10a0a;
+}
+
+.aboutCardSolution {
+  border-top: 3px solid #00c914;
+}
+
+.aboutLabelProblem {
+  color: #e10a0a;
+}
+
+.aboutLabelSolution {
+  color: #00c914;
+}
+
+/* Section three */
+.aboutSectionThree {
+  background-color: #050b1ad3;
+}
+
+.aboutThreeGrid {
+  display: grid;
+  grid-template-columns: 1fr 450px;
+  gap: 70px;
+  align-items: center;
+}
+
+.aboutThreeText {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.aboutBlockHeading {
+  margin: 0 0 10px;
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 600;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.aboutBlockText {
+  margin: 0;
+  font-size: 15px;
+  color: #b8c2d6;
+  text-align: left;
+  max-width: 95%;
+}
+
+.aboutThreeImageBox {
+  width: 100%;
+  min-height: 460px;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #0a1a38;
+}
+
+.aboutThreeImage {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Section four */
+.aboutSectionFour {
+  background-color: #050b1ad3;
+}
+
+.aboutSectionFour .aboutCard {
+  background-color: #050b1a;
+}
+
+/* Section five */
+.aboutSectionFive {
+  background-color: #050b1ad3;
+}
+
+.aboutSectionFive .aboutCardsGrid {
+  align-items: stretch;
+}
+
+.aboutLink {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ff1717;
   text-decoration: none;
+  transition: color 150ms;
+}
+.aboutLinkArrow{  
+  font-size: 20px;
+}
+.aboutLink:hover {
+  color: #a5aeff;
+  text-decoration: underline;
 }
 
-.address1{
-  margin-top: -0.93em;
-  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  cursor: pointer;
-  color:#000000;
-  font-size:15px;
-  text-align: center;
-}
 
-.address2{
-  margin-bottom: 1em;
-  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  cursor: pointer;
-  color:#000000;
-  font-size:15px;
-  text-align: center;
-}
-
-.address3{ 
-  font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-  cursor: pointer;
-  color:#000000;
-  font-size:15px;
-  text-align: center;
-}
-  @media screen and (max-width:992px) {
-    .images{
-      display: none;
-    }
-    .logolist{
-      flex-wrap: wrap;
-    }
-    .textbox{
-      text-align: center;
-    }
-  
-    .story{
-      font-family:'Times New Roman', Times, serif;
-      margin-right: 0em;
-      margin-top: -0.2em;
-      font-size:4em;
-      font-style: italic;
-      color:#000000
-    }
-    .para1{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      word-wrap: break-word;
-      margin-bottom: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#000000;
-    }
-  
-    .para2{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      margin-bottom: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#000000
-    }
-  
-    .para3{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#000000
-    }
-    .hours{
-      font-family:'Times New Roman', Times, serif;
-      font-size: 2.5em;
-      margin-right: 0em;
-      margin-top: 0.5em;
-      margin-bottom: 0.2em;
-      font-style: italic;
-      color:#000000;
-      width:89%;
-    }
-    .sameline{
-      display: flex;
-      text-align: center;
-      width: 100%;
-      margin-bottom: 10px;
-    }  
-    .day1{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      margin-left: 2em;
-      width: 30%;
-    }
-    
-    .day11{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 100%;
-    }
-    .day2{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 105%;
-    }
-    .day3{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 100%;
-    }
-    .day4{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 95%;
-    }
-    .day5{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 114%;
-    }
-    .day6{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#000000;
-      width: 112%;
-    }
-    .clientelle{
-      font-family:'Times New Roman', Times, serif;
-      margin-right: 0em;
-      margin-top: 1em;
-      font-size: 2.5em;
-      font-style: italic;
-      color:#000000
-    }
-  
-    .dstory{
-      font-family:'Times New Roman', Times, serif;
-      margin-right: 0em;
-      margin-top: -0.2em;
-      font-size:4em;
-      font-style: italic;
-      color:#b8b8b8
-    }
-    .dpara1{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      word-wrap: break-word;
-      margin-bottom: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#b8b8b8;
-    }
-  
-    .dpara2{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      margin-bottom: 10px;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#b8b8b8
-    }
-  
-    .dpara3{
-      font-family:Georgia, 'Times New Roman', Times, serif;
-      width: 100%;
-      text-align: center;
-      font-size: 18px;
-      font-style: italic;
-      color:#b8b8b8
-    }
-    .dhours{
-      font-family:'Times New Roman', Times, serif;
-      font-size: 2.5em;
-      margin-right: 0em;
-      margin-top: 0.5em;
-      margin-bottom: 0.2em;
-      font-style: italic;
-      color:#b8b8b8;
-      width:89%;
-    }
-    .dsameline{
-      display: flex;
-      text-align: center;
-      width: 100%;
-      margin-bottom: 10px;
-    }  
-    .dday1{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      margin-left: 2em;
-      width: 30%;
-    }
-    
-    .dday11{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 100%;
-    }
-    .dday2{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 105%;
-    }
-    .dday3{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 100%;
-    }
-    .dday4{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 95%;
-    }
-    .dday5{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 114%;
-    }
-    .dday6{
-      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-      color:#b8b8b8;
-      width: 112%;
-    }
-    .dclientelle{
-      font-family:'Times New Roman', Times, serif;
-      margin-right: 0em;
-      margin-top: 1em;
-      font-size: 2.5em;
-      font-style: italic;
-      color:#b8b8b8
-    }
+/* Phones */
+@media (max-width: 899.98px) {
+  .aboutEyebrowLine {
+    width: 30px;
+    height: 2px;
   }
+  
+  .aboutInner {
+    padding: 15px 10px;
+  }
+
+  .aboutEyebrowRow {
+  margin: 0 0 5px;
+}
+  /* Section one: the text goes under the heading */
+  .aboutOneGrid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-top: 60px;
+    padding-bottom: 20px;
+  }
+
+  .aboutHeroTitle {
+    font-size: 35px;
+  }
+  .aboutLabel {
+    margin: 0 0 5px;
+  }
+
+  .aboutOneText {
+    padding-top: 0;
+    font-size: 13px;
+  }
+
+  .aboutCenterTitle {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+  .aboutCardProblem {
+    border-top: 2px solid #e10a0a;
+  }
+
+  .aboutCardSolution {
+    border-top: 2px solid #00c914;
+  }
+  .aboutLeftTitle {
+    margin: 5px 0 5px;
+    font-size: 25px;
+    text-align: center;
+  }
+
+  .aboutIntro {
+    font-size: 13px;
+    line-height: 1.4;
+    margin-bottom: 20px;
+    text-align: left;
+  }
+
+  /* Section two: cards stack */
+  .aboutTwoGrid {
+    grid-template-columns: 1fr;
+    gap: 10px
+  }
+
+  /* Section three: image is hidden completely */
+  .aboutThreeGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .aboutThreeImageBox {
+    display: none;
+  }
+
+  .aboutThreeText {
+    gap: 36px;
+  }
+
+  .aboutBlockHeading {
+    margin: 0 0 5px;
+    font-size: 18px;
+  }
+
+  .aboutBlockText {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  /* Sections four and five: cards stack */
+  
+  .aboutCardsGridFour {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    width: 100%;
+  }
+  .aboutCardsGrid{
+    grid-template-columns: 1fr;
+    gap: 5px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .aboutCardFour {
+    padding: 0px;
+    margin-bottom: 16px;
+  }
+  .aboutCard {
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
+  .aboutCardHeading {
+    font-size: 18px;
+    margin: 0 0 5px;
+  }
+  .aboutCardText {
+    margin: 0 0 5px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .aboutIconCircle {
+    margin-bottom: 5px;
+  }
+  .aboutLink {
+    padding-top: 0px;
+    font-size: 13px;
+  }
+  .reveal.visible .aboutOneDesc{
+    animation: cardFadeToLeft 400ms ease-in-out 0ms;    
+  }
+  .reverseReveal.visible .aboutCardSlimView1{
+    animation: cardFadeToRight 550ms ease-in-out 0ms;    
+  }
+  .reverseReveal.visible .aboutCardSlimView2{
+    animation: cardFadeToRight 650ms ease-in-out 0ms;   
+  }
+  .reveal.visible .aboutThreeCard{
+    animation: cardFadeToLeft 400ms ease-in-out 0ms;    
+  }
+  .reveal.visible .aboutThreeCard1{
+    animation: cardFadeToLeft 550ms ease-in-out 0ms;    
+  }
+  .reverseReveal.visible .aboutFourCard{
+    animation: cardFadeToRight 400ms ease-in-out 0ms;    
+  }
+  .reveal.visible .aboutFiveCard{
+    animation: cardFadeToLeft 400ms ease-in-out 0ms;    
+  }
+}
+
+@media (max-width: 359.98px) {
+  .aboutHeroTitle {
+    font-size: 30px;
+  }
+
+  .aboutCenterTitle,
+  .aboutLeftTitle {
+    font-size: 25px;
+  }
+}
+
+/* Tablets */
+@media (min-width: 750px) and (max-width: 989.98px) {
+  .aboutInner{
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .aboutOneGrid {
+    gap: 30px;
+  }
+
+  .aboutHeroTitle {
+    font-size: 42px;
+  }
+
+  .aboutThreeGrid {
+    grid-template-columns: 1fr 260px;
+    gap: 36px;
+  }
+
+  .aboutCardsGrid {
+    gap: 14px;
+  }
+
+  .aboutCard {
+    padding: 22px;
+  }
+
+  .aboutCardHeading {
+    font-size: 19px;
+  }
+}
+
+@keyframes cardFadeToRight{
+  0%{
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  40%{
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+@keyframes cardFadeToLeft{
+  0%{
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  40%{
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  100%{
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}

@@ -8,6 +8,24 @@ const DataContext = createContext()
 // How early (in milliseconds so *1000) before the access token expires the site asks for a new one
 const refreshEarly = 30 * 1000
 
+const emailKey = 'afriPulseLoginEmail'
+const emailKeepMs = 3 * 24 * 60 * 60 * 1000
+
+// Returns the saved email, or '' when there is none, it is older than 3 days, or storage cannot be read
+const readSavedEmail = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(emailKey))
+    if (!saved || typeof saved.email !== 'string' || typeof saved.savedAt !== 'number') return ''
+    if (Date.now() - saved.savedAt > emailKeepMs) {
+      localStorage.removeItem(emailKey)
+      return ''
+    }
+    return saved.email
+  } catch (err) {
+    return ''
+  }
+}
+
 // The expiry time is read from the token itself, so the server never has to send it separately.
 // Nothing secret is read here: anyone can read a token's payload, only the server can sign one.
 // Returns the expiry in milliseconds, or 0 when the token cannot be read.
@@ -53,6 +71,7 @@ export const DataProvider = ({ children }) => {
   const [user, setuser] = useState(null)
   const [authChecked, setauthChecked] = useState(false)
   const [loggedIn, setloggedIn] = useState(false)
+  const [savedEmail, setsavedEmail] = useState(readSavedEmail)
   const navigate = useNavigate()
 
   const role = user ? user.role : ''
@@ -128,6 +147,16 @@ export const DataProvider = ({ children }) => {
     saveSession(token, account)
   }
 
+  // Called by the Login page only after a successful login (a 200 reply)
+  const saveEmail = (email) => {
+    const clean = String(email).trim().toLowerCase()
+    try {
+      localStorage.setItem(emailKey, JSON.stringify({ email: clean, savedAt: Date.now() }))
+    } catch (err) {
+      // storage can be blocked, so the email is just not remembered
+    }
+    setsavedEmail(clean)
+  }
   const logout = async () => {
     try {
       await api.post('/logout')
@@ -202,7 +231,7 @@ export const DataProvider = ({ children }) => {
 
   return (
     <DataContext.Provider value={{
-      baseUrl, api, accessToken, user, setuser, loggedIn, role, authChecked, startSession, clearSession, refreshAccess, logout, locations: Locations
+      baseUrl, api, accessToken, user, setuser, loggedIn, role, authChecked, startSession, clearSession, refreshAccess, logout, savedEmail, saveEmail, locations: Locations
     }}>
       {children}
     </DataContext.Provider>

@@ -1,10 +1,10 @@
-import '../Stylesheets/Dash.css'
+import '../Stylesheets/AdminDashboard.css'
 import '../Stylesheets/Background.css'
 import { useEffect, useContext } from 'react'
 import { PieChart, Pie, Tooltip, Cell, Label } from 'recharts'
 
 
-const Dash = () => {
+const AdminDashboard = () => {
 
   const { analysis, setanalysis, setvisibility, navigate, locationDataobj } = useContext(DataContext)
 
@@ -429,7 +429,7 @@ const findmaxlocrec = () =>{
  }
 
   return (
-    <div className='Dash' onClick={setvisibility(false)}>
+    <div className='AdminDashboard' onClick={setvisibility(false)}>
       <div className='backgroundspread'>
         <div className='wave4'>
           <div className='bg4'></div>
@@ -1180,6 +1180,6 @@ const findmaxlocrec = () =>{
   )
 }
 
-export default Dash
+export default AdminDashboard
           
 

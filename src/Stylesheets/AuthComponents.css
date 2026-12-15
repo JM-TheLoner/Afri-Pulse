@@ -1,0 +1,401 @@
+/* Shared pieces for Login, Register, Forgot password and Reset password */
+.authPage,
+.authPage * {
+  box-sizing: border-box;
+}
+
+.authPage {
+  width: 100%;
+  height: 100%;
+  padding: 10px 15px;
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #050b1a95;
+  /* font family will be chosen later */
+  color: #f4f5f9;
+}
+
+/* Box: one width for every page, height fits the content */
+.authBox {
+  width: 520px;
+  max-width: 98%;
+  height: fit-content;
+  overflow: hidden;
+  background-color: #0a1a38;
+  border: 1px solid #12244a;
+  border-radius: 12px;
+}
+
+/* 10% on each side */
+.authBoxInner {
+  padding: 20px 5%;
+}
+
+.authTitle {
+  margin: 0 0 5px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.authSubtitle {
+  margin: 0 0 25px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.authFooter {
+  margin: 15px 0 0;
+  font-size: 13px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+/* Links placed in the footer line (a router Link becomes an a tag) */
+.authFooter a {
+  color: #e10a0a;
+  text-decoration: none;
+  transition: 150ms ease-in-out;
+}
+
+.authFooter a:hover {
+  color: #a5aeff;
+  text-decoration: underline;
+}
+
+/* Field */
+.authField {
+  margin-bottom: 15px;
+}
+
+.authFieldBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  height: 55px;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+  transition: 150ms ease-in-out;
+}
+
+.authFieldBox:hover{
+  background-color: #182c53bb;
+  border-color: #a5aeff;
+}
+
+.authFieldBoxFocus {
+  border-color: #a5aeff;
+}
+
+.authFieldBoxBad {
+  border-color: #e10a0a;
+}
+
+.authFieldIcon {
+  flex-shrink: 0;
+  display: flex;
+  font-size: 15px;
+  color: #b8c2d6;
+  transition: 150ms ease-in-out;
+}
+
+.authFieldBoxFocus .authFieldIcon {
+  color: #a5aeff;
+}
+
+.authFieldMain {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+
+/* The label sits in the middle, then moves up and shrinks */
+.authFieldLabel {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  color: #b8c2d6;
+  pointer-events: none;
+  transition: 150ms ease-in-out;
+}
+
+.authFieldLabelUp {
+  top: 0px;
+  transform: none;
+  font-size: 10px;
+}
+
+.authFieldInput {
+  width: 100%;
+  height: 100%;
+  padding: 10px 0 0;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: #f4f5f9;
+}
+
+.authFieldEye {
+  flex-shrink: 0;
+  display: flex;
+  padding: 4px;
+  background: none;
+  border: none;
+  font-size: 15px;
+  color: #b8c2d6;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.authFieldEye:hover {
+  color: #a5aeff;
+}
+
+/* Dropdown (State and City) */
+.authFieldBoxOff {
+  opacity: 0.5;
+}
+
+.authSelectInput {
+  padding-right: 22px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.authSelectInput:disabled {
+  cursor: default;
+}
+
+.authSelectInput option {
+  background-color: #0a1a38;
+  color: #f4f5f9;
+}
+
+.authSelectArrow {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #b8c2d6;
+  pointer-events: none;
+}
+
+/* Two things side by side */
+.authRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.authFieldError {
+  margin: 6px 4px 0;
+  font-size: 12px;
+  color: #f2334f;
+  text-align: left;
+}
+
+/* Button */
+.authButton {
+  width: 100%;
+  height: 50px;
+  margin-top: 8px;
+  background-color: #e10a0a;
+  color: #f4f5f9;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.authButton:hover {
+  background-color: #b70000;
+  outline: none;
+}
+.authButton:active{
+    transform: scale(0.98);
+}
+
+.authButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.authButtonGhost {
+  background-color: transparent;
+  color: #f4f5f9;
+  border: 1px solid #1d3566;
+}
+
+.authButtonGhost:hover {
+  background-color: #07132b;
+  border-color: #a5aeff;
+}
+
+/* Back and Next side by side */
+.authButtonRow {
+  display: flex;
+  gap: 12px;
+}
+
+.authButtonRow .authButton {
+  flex: 1;
+}
+
+/* Tick boxes */
+.authCheckWrap {
+  margin-bottom: 14px;
+}
+
+.authCheck {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* The real input is hidden but still works with the keyboard */
+.authCheckInput {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.authCheckBox {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #07132b;
+  border: 1px solid #1d3566;
+  border-radius: 5px;
+  transition: 150ms ease-in-out;
+}
+
+.authCheckInput:checked + .authCheckBox {
+  background-color: #e10a0a;
+  border-color: #e10a0a;
+}
+
+.authCheckInput:focus-visible + .authCheckBox {
+  border-color: #a5aeff;
+}
+
+.authCheckBoxBad {
+  border-color: #e10a0a;
+}
+
+.authCheckTick {
+  font-size: 11px;
+  color: #f4f5f9;
+}
+
+.authCheckText {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.authCheckText a {
+  color: #f2334f;
+  text-decoration: none;
+  transition: 150ms ease-in-out;
+}
+
+.authCheckText a:hover {
+  color: #a5aeff;
+}
+
+/* Group of tick boxes in two columns */
+.authChecks {
+  margin-bottom: 14px;
+}
+
+.authChecksLabel {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.authChecksGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 12px;
+}
+
+.authChecksGrid .authCheckWrap {
+  margin-bottom: 8px;
+}
+
+/* Feedback line under the button */
+.authNote {
+  margin: 10px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.authNoteBad {
+  color: #e10a0a;
+}
+
+.authNoteGood {
+  color: #00ee10;
+}
+
+/* Phones */
+@media (max-width: 749.98px) {
+  .authPage {
+    padding: 20px 10px;
+  }
+
+  .authBoxInner {
+    padding: 25px 4%;
+  }
+
+  .authTitle {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .authTitle {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .authChecksGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* State and City stay side by side until the screen is very small */
+@media (max-width: 359.98px) {
+  .authRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

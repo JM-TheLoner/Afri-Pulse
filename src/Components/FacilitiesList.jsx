@@ -4,12 +4,12 @@ import Footer from './Layout/Footer'
 import DataContext from '../Context/DataContext'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import { useEffect, useContext, useState } from 'react'
-import { FaLocationDot, FaClipboard, FaCity, FaMagnifyingGlass, FaCircleCheck, FaCircleXmark, FaClock, FaPhone, FaMapLocationDot, FaDroplet, FaChevronLeft, FaChevronRight, FaCube, FaHeart, FaEnvelope, FaCalendarDays, FaCalendarXmark } from 'react-icons/fa6'
+import { FaLocationDot, FaCity, FaMagnifyingGlass, FaCircleCheck, FaCircleXmark, FaClock, FaPhone, FaMapLocationDot, FaDroplet, FaChevronLeft, FaChevronRight, FaCube, FaHeart, FaEnvelope, FaCalendarDays, FaCalendarXmark } from 'react-icons/fa6'
 import FacilDetailPaneImg from '../Assets/images/FacilDetailPaneImg.png'
 
 const PAGE_SIZE = 10
 const PENDING_KEY = 'pendingFacility'
-const BOOKING_PATH = '/book'
+const BOOKING_PATH = '/bookings'
 const DAY_NAMES = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
 
 const componentWord = (name) => name.split('_').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')

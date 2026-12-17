@@ -74,6 +74,8 @@ export const AuthField = ({
             onBlur={() => setfocused(false)}
             autoComplete={autoComplete}
             disabled={disabled}
+            onCopy={isPassword ? (e) => e.preventDefault() : undefined}
+            onCut={isPassword ? (e) => e.preventDefault() : undefined}
           />
         </div>
         {isPassword && (

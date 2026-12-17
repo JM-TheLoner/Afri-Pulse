@@ -10,7 +10,7 @@ import { FaEnvelope, FaLock } from 'react-icons/fa6'
 // Where people go after logging in
 const ADMIN_PATH = '/admin/dashboard'
 const BOOKING_PATH = '/bookings'
-const HOME_PATH = '/'
+const HOME_PATH = '/account'
 
 // The facility saved by "Make a request" when the person was logged out
 const PENDING_KEY = 'pendingFacility'

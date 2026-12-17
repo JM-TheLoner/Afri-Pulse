@@ -6,13 +6,13 @@
 
 .authPage {
   width: 100%;
-  height: 100%;
+  flex: 1;
   padding: 10px 15px;
   justify-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #050b1a95;
+  background-color: #050b1a4d;
   /* font family will be chosen later */
   color: #f4f5f9;
 }
@@ -31,6 +31,7 @@
 /* 10% on each side */
 .authBoxInner {
   padding: 20px 5%;
+  animation: authFadeIn 150ms ease-in-out 1;
 }
 
 .authTitle {
@@ -242,8 +243,8 @@
 }
 
 .authButtonGhost:hover {
-  background-color: #07132b;
-  border-color: #a5aeff;
+  background-color: #435270b9;
+  /* border-color: #a5aeff; */
 }
 
 /* Back and Next side by side */
@@ -397,5 +398,15 @@
   .authRow {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+}
+
+
+@keyframes authFadeIn{
+  0%{
+    opacity: 0;
+  }
+  100%{
+    opacity: 1;
   }
 }

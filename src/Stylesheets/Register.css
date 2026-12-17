@@ -9,8 +9,7 @@ body::-webkit-scrollbar {
 /* Space for the fixed header */
 .registerPage{
   width: 100%;
-  height: 100vh;
-  min-height: 750px;
+  min-height: 100vh;   /* instead of height: 100vh + min-height: 750px */
   padding-top: 55px;
   background: #050b1a;
   color: #F4F5F9;
@@ -22,8 +21,7 @@ body::-webkit-scrollbar {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  /* Page background image goes here (remove the comment marks once the image is ready) */
-  /* background-image: url('page route goes here'); */
+  background-image:linear-gradient(90deg, rgba(5, 11, 26, 0.92) 0%, rgba(5, 11, 26, 0.45) 25%, rgba(5, 11, 26, 0) 85%), url('../Assets/images/contactPageBgWide.png');
   background-size: cover;
   background-position: center;
 }
@@ -62,15 +60,15 @@ body::-webkit-scrollbar {
 .registerChoices {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 15px;
 }
 
 .registerChoice {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 18px;
+  gap: 15px;
+  padding: 15px;
   background-color: #07132b;
   color: #f4f5f9;
   border: 1px solid #12244a;
@@ -86,15 +84,15 @@ body::-webkit-scrollbar {
 
 .registerChoiceIcon {
   flex-shrink: 0;
-  width: 46px;
-  height: 46px;
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
   background-color: #f4f5f9;
   color: #050b1a;
   border-radius: 50%;
-  font-size: 19px;
+  font-size: 35px;
 }
 
 .registerChoiceText {
@@ -127,32 +125,96 @@ body::-webkit-scrollbar {
 /* Step 4: done */
 .registerDone {
   padding: 40px 0 10px;
+  height: 250px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 25px;
   text-align: center;
 }
 
 .registerDoneIcon {
-  font-size: 64px;
+  font-size: 100px;
   color: #00ee10;
+  animation: checkPopUp 250ms ease-in-out 0ms 1;
 }
 
 .registerDoneText {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.6;
   color: #b8c2d6;
 }
 
 .registerDoneLink {
-  font-size: 15px;
-  color: #e10a2d;
+  width: 60%;
+  min-width: 180px;
+  height: 40px;
+  margin-top: 8px;
+  background-color: #e10a0a;
+  color: #f4f5f9;
   text-decoration: none;
-  transition: color 150ms;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: checkPopUp 300ms ease-in-out 0ms 1;
 }
 
 .registerDoneLink:hover {
-  color: #a5aeff;
+  background-color: #b70000;
+  outline: none;
+}
+.registerDoneLink:active{
+    transform: scale(0.98);
+}
+
+
+
+/* Each step sits in its own box. Going forward it slides in from the right. */
+.registerStepForward {
+  animation: stepSlideIn 250ms ease-in-out 0ms 1;
+}
+
+@keyframes stepSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes checkPopUp{
+  0%{
+    opacity: 0;
+    transform: translateY(-10px);
+    transform: scale(0);
+  }
+
+  80%{
+    opacity: 1;
+    transform: translateY(0px);
+    transform: scale(1.1);
+  }
+
+  100%{
+    opacity: 1;
+    transform: translateY(0px);    
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registerStepForward {
+    animation: none;
+  }
 }

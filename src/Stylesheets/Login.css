@@ -22,8 +22,7 @@ body::-webkit-scrollbar {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  /* Page background image goes here (remove the comment marks once the image is ready) */
-  /* background-image: url('page route goes here'); */
+  background-image:linear-gradient(90deg, rgba(5, 11, 26, 0.92) 0%, rgba(5, 11, 26, 0.45) 25%, rgba(5, 11, 26, 0) 85%), url('../Assets/images/contactPageBgWide.png');
   background-size: cover;
   background-position: center;
 }

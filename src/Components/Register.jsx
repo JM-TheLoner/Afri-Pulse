@@ -6,7 +6,11 @@ import { AuthContainer, AuthField, AuthSelect, AuthCheckbox, AuthChecks, AuthRow
 import { useState, useContext, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FaUser, FaEnvelope, FaLock, FaPhone, FaLocationDot, FaMapLocationDot, FaHospital, FaCircleCheck } from 'react-icons/fa6'
+import privPolTOS from '../Assets/documents/AfriPulse PP&TOS.pdf'
 
+const MAX_PASSWORD_BYTES = 72
+const passwordTooLong = (password) => new TextEncoder().encode(password).length > MAX_PASSWORD_BYTES
+const TOO_LONG_MESSAGE = `Password is too long`
 
 // The blood components a facility can handle (the value is what the backend expects)
 const componentOptions = [
@@ -51,6 +55,8 @@ const Bars = ({ step }) => {
 }
 
 const Register = () => {
+  const [direction, setdirection] = useState('')
+
   const { api, locations = [], authChecked, loggedIn } = useContext(DataContext)
   const navigate = useNavigate()
 
@@ -98,12 +104,14 @@ const Register = () => {
     setaccountType(type)
     seterrors({})
     setnote('')
+    setdirection('forward')
     setstep(2)
   }
 
   const goBack = () => {
     seterrors({})
     setnote('')
+    setdirection('back')
     setstep(step - 1)
   }
 
@@ -115,6 +123,7 @@ const Register = () => {
     if (!form.email.trim()) found.email = 'Enter your email'
     else if (!emailLooksRight(form.email.trim())) found.email = 'Enter a valid email'
     if (form.password.length < 8) found.password = 'Use at least 8 characters'
+    else if (passwordTooLong(form.password)) found.password = TOO_LONG_MESSAGE
     if (!form.confirm) found.confirm = 'Confirm your password'
     else if (form.confirm !== form.password) found.confirm = 'The passwords do not match'
     return found
@@ -124,7 +133,10 @@ const Register = () => {
     e.preventDefault()
     const found = checkStepTwo()
     seterrors(found)
-    if (Object.keys(found).length === 0) setstep(3)
+    if (Object.keys(found).length === 0) {
+      setdirection('forward')
+      setstep(3)
+    }
   }
 
   // Step 3: phone, place and (for facilities) address and components
@@ -140,8 +152,8 @@ const Register = () => {
       if (address.length < 5) found.address = 'Enter the full address'
       if (form.components.length === 0) found.components = 'Choose at least one'
     }
-    if (!form.agree) found.agree = 'You need to agree to continue'
-    return found
+      if (!form.agree && Object.keys(found).length === 0) found.agree = 'You need to agree to continue'
+      return found
   }
 
   // Sends everything to the backend
@@ -214,15 +226,19 @@ const Register = () => {
   // Step 4: done
   if (step === 4) {
     return (
-      <AuthContainer top={<Bars step={step} />}>
-        <div className='registerDone'>
-          <FaCircleCheck className='registerDoneIcon' />
-          {isFacility && (
-            <p className='registerDoneText'>Your facility will appear to the public once our team approves it.</p>
-          )}
-          <Link className='registerDoneLink' to='/login'>Go to login</Link>
-        </div>
-      </AuthContainer>
+      <div className='registerPage'>
+        <Header/>
+        <AuthContainer top={<Bars step={step} />}>
+          <div className='registerDone'>
+            <FaCircleCheck className='registerDoneIcon' />
+            {isFacility && (
+              <p className='registerDoneText'>Your facility will appear to the public once our team approves it.</p>
+            )}
+            <Link className='registerDoneLink' to='/login'>Go to login</Link>
+          </div>
+        </AuthContainer>
+      <Footer/>
+    </div>
     )
   }
   return (
@@ -234,158 +250,160 @@ const Register = () => {
         top={<Bars step={step} />}
         footer={<>Already have an account? <Link to='/login'>Login</Link></>}
       >
-        {/* Step 1: choose the account */}
-        {step === 1 && (
-          <div className='registerChoices'>
-            <button className='registerChoice' type='button' onClick={() => chooseType('user')}>
-              <span className='registerChoiceIcon'><FaUser /></span>
-              <span className='registerChoiceText'>
-                <span className='registerChoiceTitle'>Individual</span>
-                <span className='registerChoiceInfo'>Request blood or donate</span>
-              </span>
-            </button>
-            <button className='registerChoice' type='button' onClick={() => chooseType('facility')}>
-              <span className='registerChoiceIcon'><FaHospital /></span>
-              <span className='registerChoiceText'>
-                <span className='registerChoiceTitle'>Healthcare Facility</span>
-                <span className='registerChoiceInfo'>Share your blood availability and needs</span>
-              </span>
-            </button>
-          </div>
-        )}
+        <div className={direction === 'forward' ? 'registerStep registerStepForward' : 'registerStep'} key={step}>
+          {/* Step 1: choose the account */}
+          {step === 1 && (
+            <div className='registerChoices'>
+              <button className='registerChoice' type='button' onClick={() => chooseType('user')}>
+                <span className='registerChoiceIcon'><FaUser /></span>
+                <span className='registerChoiceText'>
+                  <span className='registerChoiceTitle'>Individual</span>
+                  <span className='registerChoiceInfo'>Request blood or donate</span>
+                </span>
+              </button>
+              <button className='registerChoice' type='button' onClick={() => chooseType('facility')}>
+                <span className='registerChoiceIcon'><FaHospital /></span>
+                <span className='registerChoiceText'>
+                  <span className='registerChoiceTitle'>Healthcare Facility</span>
+                  <span className='registerChoiceInfo'>Share your blood availability and needs</span>
+                </span>
+              </button>
+            </div>
+          )}
 
-        {/* Step 2: account details */}
-        {step === 2 && (
-          <form onSubmit={nextFromTwo} noValidate>
-            <AuthField
-              label={isFacility ? 'Facility name' : 'Full name'}
-              icon={<FaUser />}
-              name='name'
-              value={form.name}
-              onChange={change('name')}
-              error={errors.name}
-              autoComplete='name'
-            />
-            <AuthField
-              label='Email'
-              icon={<FaEnvelope />}
-              type='email'
-              name='email'
-              value={form.email}
-              onChange={change('email')}
-              error={errors.email}
-              autoComplete='email'
-            />
-            <AuthField
-              label='Password'
-              icon={<FaLock />}
-              type='password'
-              name='password'
-              value={form.password}
-              onChange={change('password')}
-              error={errors.password}
-              autoComplete='new-password'
-            />
-            <p className='registerHint'>At least 8 characters</p>
-            <AuthField
-              label='Confirm password'
-              icon={<FaLock />}
-              type='password'
-              name='confirm'
-              value={form.confirm}
-              onChange={change('confirm')}
-              error={errors.confirm}
-              autoComplete='new-password'
-            />
-            <AuthButtonRow>
-              <AuthButton type='button' text='Back' variant='ghost' onClick={goBack} />
-              <AuthButton text='Next' />
-            </AuthButtonRow>
-            <AuthNote text={note} />
-          </form>
-        )}
-
-        {/* Step 3: more details */}
-        {step === 3 && (
-          <form onSubmit={handleSubmit} noValidate>
-            <AuthField
-              label='Phone number'
-              icon={<FaPhone />}
-              type='tel'
-              name='phone'
-              value={form.phone}
-              onChange={change('phone')}
-              error={errors.phone}
-              autoComplete='tel'
-            />
-            <AuthRow>
-              <AuthSelect
-                label='State'
-                icon={<FaLocationDot />}
-                name='state'
-                value={form.state}
-                onChange={changeState}
-                options={states}
-                error={errors.state}
+          {/* Step 2: account details */}
+          {step === 2 && (
+            <form onSubmit={nextFromTwo} noValidate>
+              <AuthField
+                label={isFacility ? 'Facility name' : 'Full name'}
+                icon={<FaUser />}
+                name='name'
+                value={form.name}
+                onChange={change('name')}
+                error={errors.name}
+                autoComplete='name'
               />
-              <AuthSelect
-                label='City'
-                icon={<FaLocationDot />}
-                name='city'
-                value={form.city}
-                onChange={change('city')}
-                options={cities}
-                error={errors.city}
-                disabled={!form.state}
+              <AuthField
+                label='Email'
+                icon={<FaEnvelope />}
+                type='email'
+                name='email'
+                value={form.email}
+                onChange={change('email')}
+                error={errors.email}
+                autoComplete='email'
               />
-            </AuthRow>
+              <AuthField
+                label='Password'
+                icon={<FaLock />}
+                type='password'
+                name='password'
+                value={form.password}
+                onChange={change('password')}
+                error={errors.password}
+                autoComplete='new-password'
+              />
+              <p className='registerHint'>At least 8 characters</p>
+              <AuthField
+                label='Confirm password'
+                icon={<FaLock />}
+                type='password'
+                name='confirm'
+                value={form.confirm}
+                onChange={change('confirm')}
+                error={errors.confirm}
+                autoComplete='new-password'
+              />
+              <AuthButtonRow>
+                <AuthButton type='button' text='Back' variant='ghost' onClick={goBack} />
+                <AuthButton text='Next' />
+              </AuthButtonRow>
+              <AuthNote text={note} />
+            </form>
+          )}
 
-            {isFacility && (
-              <>
-                <AuthField
-                  label='Address'
-                  icon={<FaMapLocationDot />}
-                  name='address'
-                  value={form.address}
-                  onChange={change('address')}
-                  error={errors.address}
-                  autoComplete='street-address'
+          {/* Step 3: more details */}
+          {step === 3 && (
+            <form onSubmit={handleSubmit} noValidate>
+              <AuthField
+                label='Phone number'
+                icon={<FaPhone />}
+                type='tel'
+                name='phone'
+                value={form.phone}
+                onChange={change('phone')}
+                error={errors.phone}
+                autoComplete='tel'
+              />
+              <AuthRow>
+                <AuthSelect
+                  label='State'
+                  icon={<FaLocationDot />}
+                  name='state'
+                  value={form.state}
+                  onChange={changeState}
+                  options={states}
+                  error={errors.state}
                 />
-                <AuthChecks label='Which blood components do you handle?' error={errors.components}>
-                  {componentOptions.map((option) => (
-                    <AuthCheckbox
-                      key={option.value}
-                      name={option.value}
-                      checked={form.components.includes(option.value)}
-                      onChange={() => toggleComponent(option.value)}
-                    >
-                      {option.label}
-                    </AuthCheckbox>
-                  ))}
-                </AuthChecks>
-              </>
-            )}
+                <AuthSelect
+                  label='City'
+                  icon={<FaLocationDot />}
+                  name='city'
+                  value={form.city}
+                  onChange={change('city')}
+                  options={cities}
+                  error={errors.city}
+                  disabled={!form.state}
+                />
+              </AuthRow>
 
-            <AuthCheckbox
-              name='agree'
-              checked={form.agree}
-              onChange={() => {
-                setform({ ...form, agree: !form.agree })
-                seterrors({ ...errors, agree: '' })
-              }}
-              error={errors.agree}
-            >
-              {/* privacy policy and terms PDF address goes here */}
-              I agree to the <a href='' target='_blank' rel='noreferrer'>Privacy Policy and Terms</a>
-            </AuthCheckbox>
+              {isFacility && (
+                <>
+                  <AuthField
+                    label='Address'
+                    icon={<FaMapLocationDot />}
+                    name='address'
+                    value={form.address}
+                    onChange={change('address')}
+                    error={errors.address}
+                    autoComplete='street-address'
+                  />
+                  <AuthChecks label='Which blood components do you handle?' error={errors.components}>
+                    {componentOptions.map((option) => (
+                      <AuthCheckbox
+                        key={option.value}
+                        name={option.value}
+                        checked={form.components.includes(option.value)}
+                        onChange={() => toggleComponent(option.value)}
+                      >
+                        {option.label}
+                      </AuthCheckbox>
+                    ))}
+                  </AuthChecks>
+                </>
+              )}
 
-            <AuthButtonRow>
-              <AuthButton type='button' text='Back' variant='ghost' onClick={goBack} />
-              <AuthButton text='Create account' loading={loading} loadingText='Creating...' />
-            </AuthButtonRow>
-            <AuthNote text={note} />
-          </form>
-        )}
+              <AuthCheckbox
+                name='agree'
+                checked={form.agree}
+                onChange={() => {
+                  setform({ ...form, agree: !form.agree })
+                  seterrors({ ...errors, agree: '' })
+                }}
+                error={errors.agree}
+              >
+                {/* privacy policy and terms PDF address goes here */}
+                I agree to the <a href={privPolTOS} target='_blank' rel='noreferrer'>Privacy Policy and Terms</a>
+              </AuthCheckbox>
+
+              <AuthButtonRow>
+                <AuthButton type='button' text='Back' variant='ghost' onClick={goBack} />
+                <AuthButton text='Create account' loading={loading} loadingText='Creating...' />
+              </AuthButtonRow>
+              <AuthNote text={note} />
+            </form>
+          )}
+        </div>
       </AuthContainer>
       <Footer/>
     </div>

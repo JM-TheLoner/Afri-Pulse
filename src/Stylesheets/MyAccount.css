@@ -1,0 +1,195 @@
+/* My Account page (the cards inside are styled in AccountComponents.css) */
+.myAccountPage,
+.myAccountPage * {
+  box-sizing: border-box;
+}
+
+.myAccountPage {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: 50px;
+  background: #050b1a;
+  color: #F4F5F9;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: 150ms ease-in-out 0ms;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  /* background-image:linear-gradient(90deg, rgba(5, 11, 26, 0.92) 0%, rgba(5, 11, 26, 0.45) 25%, rgba(5, 11, 26, 0) 85%), url('../Assets/images/contactPageBgWide.png'); */
+  background-size: cover;
+  background-position: center;
+}
+
+.myAccount {
+  width: 100%;
+  color: #f4f5f9;
+  /* font family will be chosen later */
+  padding: 20px 15px 10px; 
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.myAccountLayout {
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+    flex: 1;
+  width: 100%;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+}
+
+/* Left side */
+.myAccountLeft {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.myAccountTitle {
+  margin: 0 0 25px;
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-align: left;
+}
+
+.myAccountOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: sticky;
+  top: 75px;          /* 55px fixed header + 20px breathing room */
+  z-index: 10;
+  scrollbar-color: #F4F5F9 #0a1a38;
+  scrollbar-width: thin; 
+}
+
+.myAccountOptionBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 14px 10px;
+  background-color: transparent;
+  color: #b8c2d6;
+  border: none;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 200ms ease-in-out;
+}
+
+.myAccountOptionBtn:hover {
+  background: linear-gradient(90deg, rgba(201, 201, 201, 0.171) 0%, rgba(225, 10, 45, 0) 100%);
+  color: #f4f5f9;
+}
+
+.myAccountOptionBtn:focus-visible {
+  outline: none;
+  outline-offset: 2px;
+}
+
+.myAccountOptionBtnActive,
+.myAccountOptionBtnActive:hover {
+  background: linear-gradient(90deg, rgba(225, 10, 10, 0.43) 0%, rgba(225, 10, 45, 0) 100%);
+  color: #f4f5f9;
+  border-left-color: #e10a0a;
+  font-weight: 600;
+  border-radius: 0px;
+}
+
+.myAccountOptionIcon {
+  flex-shrink: 0;
+  display: flex;
+  font-size: 18px;
+}
+
+.myAccountOptionName {
+  min-width: 0;
+}
+
+/* Right side. Cards are as wide as this box, so change max-width here to make them narrower or wider. */
+.myAccountRight {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Phones and small tablets */
+@media (min-width: 750px) and (max-width: 899.98px) {
+  .myAccountLayout {
+    grid-template-columns: 250px 1fr;
+    gap: 10px;
+  }
+  .myAccountTitle {
+    font-size: 23px;
+    margin-bottom: 16px;
+  }
+}
+
+@media (max-width: 749.98px) {
+  .myAccountPage{
+    padding-top: 40px;
+    
+  }
+  .myAccount {
+    padding: 20px 12px 30px;
+  }
+
+  .myAccountLayout {
+    display: flex;           /* one column: title, options, content */
+    flex-direction: column;
+    gap: 16px;
+  }
+  .myAccountLeft {
+    display: contents;       /* its title and options become direct children of the layout */
+  }
+  .myAccountTitle {
+    font-size: 20px;
+    margin-bottom: 0;  
+  }
+
+  /* Selector becomes a small row on top that scrolls sideways */
+  .myAccountOptions {
+    flex-direction: row;
+    overflow-x: auto;
+    justify-content: space-between;    
+    position: sticky;
+    top: 56px;               /* just below the fixed phone header (.smallBar is 56px) */
+    z-index: 10;             /* above the cards, below the header (z-index 20) */
+    background: #050b1ab1;     /* so content doesn't show through as it scrolls under */
+    padding: 5px 0;
+  }
+
+  .myAccountOptionBtn {
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 8px 25px;
+    font-size: 14px;
+    border: 1px solid #12244a;
+    border-radius: 999px;
+  }
+
+  .myAccountOptionBtnActive,
+  .myAccountOptionBtnActive:hover {
+    border-color: #880000;    
+    border-radius: 999px;
+  }
+  
+  .myAccountOptionName {
+    display: none;
+  }
+
+  .myAccountRight {
+    max-width: 100%;
+    flex: 1;                 
+  }
+}

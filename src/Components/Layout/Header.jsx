@@ -2,11 +2,10 @@ import '../../Stylesheets/Header.css'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import DataContext from '../../Context/DataContext'
 import { useContext, useEffect, useState } from 'react'
-import { FaBell } from "react-icons/fa6";
 import { IoLogOutOutline } from "react-icons/io5";
+import { FaFacebookF, FaXTwitter, FaInstagram , FaLinkedinIn } from "react-icons/fa6";
 import UserImg from '../../Assets/images/default_profile.jpg'
 import logoImg from '../../Assets/images/logoImg.png'
-import { FaFacebookF, FaXTwitter, FaInstagram , FaLinkedinIn } from "react-icons/fa6";
 
 const Header = () => {
 
@@ -23,7 +22,7 @@ const Header = () => {
 
   // Admins have no My account page, so their profile button and menu item go to the dashboard
   const accountPath = role === 'admin' ? '/admin/dashboard' : '/account'
-  const accountWord = role === 'admin' ? 'Dashboard' : 'Profile'
+  const accountWord = role === 'admin' ? 'Dashboard' : 'Account'
 
   // Wait for the first session check, so the Login button does not flash for someone who is logged in
   const showLogin = authChecked && !loggedIn
@@ -76,12 +75,6 @@ const Header = () => {
   const linkClass = ({ isActive }) => isActive ? 'navLink navLinkActive' : 'navLink'
   const menuLinkClass = ({ isActive }) => isActive ? 'menuLink menuLinkActive' : 'menuLink'
 
-  // The bell has no number or badge for now. A badge can be added to it later.
-  const bell = (
-    <Link to='/notifications' className='bellBtn' aria-label='Notifications'>
-      <FaBell className='bellImg'/>
-    </Link>
-  )
 
   return (
     <>
@@ -107,7 +100,6 @@ const Header = () => {
             )}
             {showAccount && (
               <>
-                {bell}
                 <Link to={accountPath} className='profileBtn' aria-label={accountWord}>
                   <img src={UserImg} className='profileImg' alt='Profile' />
                 </Link>
@@ -125,7 +117,7 @@ const Header = () => {
             <span className='brandName'>AfriPulse</span>
           </Link>
           <div className='smallBarRight'>
-            {showAccount && bell}
+            {showAccount}
             <button
               className={menuOpen ? 'hamburger hamburgerActive' : 'hamburger'}
               onClick={() => setMenuOpen(true)}
@@ -147,7 +139,7 @@ const Header = () => {
                 <img src={logoImg} className='logoImg' alt='AfriPulse logo' />
               </Link>
               <div className='menuTopRight'>
-                {showAccount && bell}
+                {showAccount}
                 <button className='closeBtn' onClick={closeMenu} aria-label='Close menu'>
                   <span className='closeBar'></span>
                   <span className='closeBar'></span>
@@ -184,14 +176,15 @@ const Header = () => {
                   </a>
                 ))}
               </div>
-              {showAccount && (
+              {/* removed so users dont accidentally logout when trying to click a socials link */}
+              {/* {showAccount && (
                 <div className='menuLogout'>
                   <button className='logoutBtn' onClick={handleLogout}>
                     <IoLogOutOutline className='logoutImg'/>
                     Logout
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
           </nav>
         </div>

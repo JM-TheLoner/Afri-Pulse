@@ -6,7 +6,7 @@ import { AuthContainer, AuthField, AuthSelect, AuthCheckbox, AuthChecks, AuthRow
 import { useState, useContext, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { FaUser, FaEnvelope, FaLock, FaPhone, FaLocationDot, FaMapLocationDot, FaHospital, FaCircleCheck } from 'react-icons/fa6'
-import privPolTOS from '../Assets/documents/AfriPulse PP&TOS.pdf'
+import afripulse_privacy_terms from '../Assets/documents/afripulse-privacy-terms.pdf'
 
 const MAX_PASSWORD_BYTES = 72
 const passwordTooLong = (password) => new TextEncoder().encode(password).length > MAX_PASSWORD_BYTES
@@ -185,6 +185,7 @@ const Register = () => {
       if (status === 409) {
         // The email is already used: back to step 2 with the message on the email box
         seterrors({ email: 'This email is already in use. Try another one, or log in.' })
+        setdirection('back') 
         setstep(2)
       } else if (status === 400) {
         // The backend named the boxes it did not like
@@ -198,6 +199,7 @@ const Register = () => {
         })
         seterrors(fromBackend)
         setnote(details.length === 0 ? 'Please check your details and try again.' : '')
+        setdirection('back') 
         setstep(goTo)
       } else if (status === 429) {
         setnote('Too many attempts. Please try again later.')
@@ -393,7 +395,7 @@ const Register = () => {
                 error={errors.agree}
               >
                 {/* privacy policy and terms PDF address goes here */}
-                I agree to the <a href={privPolTOS} target='_blank' rel='noreferrer'>Privacy Policy and Terms</a>
+                I agree to the <a href={afripulse_privacy_terms} target='_blank' rel='noreferrer'>Privacy Policy and Terms</a>
               </AuthCheckbox>
 
               <AuthButtonRow>

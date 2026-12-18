@@ -1,0 +1,1094 @@
+/* Everything for the account components: General Information, Statistics, Request history,
+   Notifications and the popups. MyAccount.css only styles the page itself.
+   Sections:  1 shared card   2 boxes   3 buttons   4 General Information   5 Statistics
+              6 lists and rows   7 pager and loading states   8 popups   9 printing            */
+body::-webkit-scrollbar {
+  display: none;
+}
+
+.accountPart,
+.accountPart * {
+  box-sizing: border-box;
+  animation: tabFade 150ms ease-in-out 0ms 1;
+}
+
+/* ---------------- 1. shared card ---------------- */
+.accountCard {
+  width: 100%;
+  margin-bottom: 20px;
+  height: calc(100% - 70px);
+  background-color: #0a1a386a;
+  border: 1px solid #12244a98;
+  border-radius: 12px;
+  color: #f4f5f9;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.accountCardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 8px 5px 12px;
+  border-bottom: 1px solid #12244a;
+}
+
+.accountCardHeadText {
+  min-width: 0;
+}
+
+.accountCardTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+.accountCardSub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.accountCardBody {
+  padding: 10px;
+}
+
+/* Small grey capital heading inside a card (BASIC INFO) */
+.accountSection {
+  margin: 26px 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #b8c2d6;
+}
+
+.accountForm > .accountSection:first-child {
+  margin-top: 0;
+}
+
+/* ---------------- 2. boxes ---------------- */
+.accountField {
+  margin-bottom: 10px;
+}
+
+.accountLabel {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.accountInputWrap {
+  position: relative;
+}
+
+.accountInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #f4f5f9;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+  outline: none;
+  color-scheme: dark;
+  transition: 150ms ease-in-out;
+}
+
+.accountInput:hover {
+  border-color: #1d3566;
+}
+
+.accountInput:focus-visible {
+  border-color: #a5aeff;
+}
+
+.accountInputBad,
+.accountInputBad:hover {
+  border-color: #e10a2d;
+}
+
+/* A box that cannot be edited right now (view mode, or the email) */
+.accountInputOff,
+.accountInputOff:hover,
+.accountInputOff:focus-visible {
+  color: #b8c2d6;
+  background-color: #08162f;
+  border-color: #12244a;
+  cursor: default;
+}
+
+/* Room for the eye button on password boxes */
+.accountInputWrap:has(.accountEye) .accountInput {
+  padding-right: 40px;
+}
+
+.accountSelect {
+  appearance: none;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* A greyed select keeps the same text colour as a read-only box (browsers dim it by default) */
+.accountInput:disabled {
+  color: #b8c2d6;
+  -webkit-text-fill-color: #b8c2d6;
+  opacity: 1;
+}
+
+.accountSelect option {
+  background-color: #0a1a38;
+  color: #f4f5f9;
+}
+
+.accountSelectArrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  color: #b8c2d6;
+  pointer-events: none;
+}
+
+.accountEye {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px;
+  display: flex;
+  font-size: 15px;
+  color: #b8c2d6;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.accountEye:hover {
+  color: #a5aeff;
+}
+
+.accountHint {
+  margin: 4px 2px 0;
+  font-size: 11px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.accountHint + .accountList {
+  margin-top: 10px;
+}
+
+.accountError {
+  margin: 6px 2px 0;
+  font-size: 11px;
+  color: #e10a2d;
+}
+
+/* Two boxes side by side */
+.accountGrid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.accountFlex{
+  display: flex;
+  width: 100%;
+  gap: 25px;
+}
+
+.accountFlex > * {
+  flex: 1;                /* each child takes an equal share of the width */
+  min-width: 0;           /* lets long text or selects shrink instead of overflowing */
+}
+
+.accountSpan2 {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+/* Tick boxes */
+.accountChecks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.accountCheckRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #f4f5f9;
+  cursor: pointer;
+}
+
+.accountCheckRow input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: #e10a2d;
+  cursor: pointer;
+}
+
+.accountCheckRow input:disabled {
+  cursor: default;
+}
+
+/* Small buttons that switch things on and off (blood types, days) */
+.accountChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accountChip {
+  width: 45px;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8c2d6;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountChip:hover:not(:disabled) {
+  border-color: #a5aeff;
+}
+
+.accountChip:focus-visible {
+  outline: 2px solid #a5aeff;
+  outline-offset: 2px;
+}
+
+.accountChipOn {
+  color: #0b051a;
+  background-color: #a5aeff;
+  border-color: #a5aeff;
+}
+
+.accountChip:disabled {
+  cursor: default;
+}
+
+.accountChip:disabled:not(.accountChipOn) {
+  opacity: 0.55;
+}
+
+/* Small text link under a box ("Change password?") */
+.accountLinkBtn {
+  margin: 0px 0 16px;
+  padding: 0;
+  font-size: 13px;
+  color: #e10a2d;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 150ms;
+  align-self: flex-start;
+}
+
+.accountLinkBtn:hover {
+  color: #a5aeff;
+}
+
+/* One line of feedback */
+.accountNote {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.accountNoteBad {
+  color: #e10a2d;
+}
+
+.accountNoteGood {
+  color: #00ff2f;
+}
+
+/* ---------------- 3. buttons ---------------- */
+.accountButton {
+  min-width: 120px;
+  height: 40px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f4f5f9;
+  background-color: #e10a0a;
+  border: 1px solid #e10a0a;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountButton:hover:not(:disabled) {
+  background-color: #b70000;
+  border-color: #b70000;
+}
+
+.accountButton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.accountButton:focus-visible {
+  outline: 2px solid #a5aeff;
+  outline-offset: 2px;
+}
+
+.accountButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Outlined button (Cancel, Log out) */
+.accountButtonGhost {
+  background-color: transparent;
+  border-color: #12244a;
+}
+
+.accountButtonGhost:hover:not(:disabled) {
+  background-color: #a5aeff55;
+  border-color: #a5aeff7d;
+}
+
+/* Red outlined button (Delete account) */
+.accountButtonDanger {
+  color: #e10a2d;
+  background-color: transparent;
+  border-color: #e10a2d;
+}
+
+.accountButtonDanger:hover:not(:disabled) {
+  color: #f4f5f9;
+  background-color: #e10a0a;
+  border-color: #e10a0a;
+}
+
+.accountButtonSafe {
+  color: #00ff2f;
+  background-color: transparent;
+  border-color: #00ff2f;
+}
+
+.accountButtonSafe:hover:not(:disabled) {
+  color: #f4f5f9;
+  background-color: #00971c;
+  border-color: #00971c;
+}
+
+/* The row of buttons under a card */
+.accountActions {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.accountActions .accountNote {
+  text-align: right;
+}
+
+.accountActionRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+/* ---------------- 4. General Information ---------------- */
+/* The pencil button at the top right of the card */
+
+.accountInfo{
+  height: 100%;
+  flex: 1;
+  /* background-color: red; */
+}
+.accountIconBtn {
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #f4f5f9;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountIconBtn:hover {
+  color: #a5aeff;
+  border-color: #a5aeff;
+}
+
+.accountApprovalOn {
+  color: #00ff2f;
+}
+
+.accountApprovalWait {
+  color: #f5b73b;
+}
+
+/* Blood types for each component (stock and needs) */
+.accountPickerRow {
+  margin-bottom: 10px;
+}
+
+.accountPickerName {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f4f5f9;
+  text-align: left;
+}
+
+/* Daily limit box with its "No limit" tick box next to it */
+.accountLimitRow {
+  margin-top: 18px;
+  align-items: end;
+}
+
+.accountNoLimit {
+  height: 42px;
+  margin-bottom: 16px;
+}
+
+/* Closed dates */
+.accountDateAdd {
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.accountDateAdd .accountField {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.accountDateBtn {
+  min-width: 90px;
+  height: 42px;
+}
+
+.accountDates {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accountDateChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #f4f5f9;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+}
+
+.accountDateRemove {
+  padding: 2px;
+  display: flex;
+  color: #b8c2d6;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.accountDateRemove:hover {
+  color: #e10a2d;
+}
+
+/* ---------------- 5. Statistics ---------------- */
+
+.accountTilesOne {
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 8px;
+}
+.accountTilesTwo {
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.accountTilesThree {
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.accountTile {
+  padding: 10px;
+  text-align: center;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+}
+
+.accountTileValue {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: #f4f5f9;
+}
+
+.accountTileLabel {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #b8c2d6;
+}
+
+.accountTileNote {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #b8c2d6;
+}
+.accountStatFlex{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.accountFact {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #b8c2d6;
+  text-align: left;
+}
+
+.accountFact strong {
+  color: #f4f5f9;
+}
+
+/* The two small switch buttons (By component, By location) */
+.accountTabs {
+  margin-top: 18px;
+  padding: 3px;
+  display: inline-flex;
+  gap: 3px;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+}
+.accountStatTabs {
+  margin-top: 5px;
+  margin-left: 5px;
+  padding: 3px;
+  display: flex;
+  width: fit-content;
+  gap: 3px;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+}
+
+.accountTab {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #b8c2d6;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountTab:hover {
+  color: #f4f5f9;
+}
+
+.accountTabOn {
+  color: #f4f5f9;
+  background-color: #12244a;
+}
+
+/* The 12 month chart. If you remove the chart in Statistics.jsx, delete this part too. */
+.accountLegend {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  color: #b8c2d6;
+}
+
+.accountLegendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.accountSwatch {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.accountSwatchDonations,
+.accountBarDonations {
+  background-color: #e10a2d;
+}
+
+.accountSwatchRequests,
+.accountBarRequests {
+  background-color: #3b8cff;
+}
+
+.accountChart {
+  height: 200px;
+  padding-bottom: 4px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: #F4F5F9 #0a1a38 ;
+  scrollbar-width: thin;
+}
+
+.accountChartGroup {
+  flex: 1 0 34px;
+  min-width: 34px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.accountBars {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  border-bottom: 1px solid #12244a;
+}
+
+.accountBar {
+  display: block;
+  width: 40%;
+  max-width: 14px;
+  border-radius: 3px 3px 0 0;
+}
+
+.accountChartLabel {
+  font-size: 11px;
+  color: #b8c2d6;
+}
+
+/* ---------------- 6. lists and rows ---------------- */
+.accountList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.accountRow {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  color: #f4f5f9;
+  text-decoration: none;
+}
+
+/* ODD ROW COLOUR: every odd row (1st, 3rd, 5th...) in Request history, Notifications and the Statistics lists */
+.accountList > .accountRow:nth-child(odd) {
+  background-color: #0e2145;
+}
+
+/* EVEN ROW COLOUR: every even row (2nd, 4th, 6th...) in Request history, Notifications and the Statistics lists */
+.accountList > .accountRow:nth-child(even) {
+  background-color: #07132b;
+}
+
+/* A booking row is a link: it lights up when you point at it */
+.accountList > .accountRowLink {
+  transition: background-color 150ms ease-in-out;
+}
+
+.accountList > .accountRowLink:hover {
+  background-color: #12244a;
+}
+
+.accountRowMain {
+  min-width: 0;
+  flex: 1;
+}
+.accountRowMainFlex {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+.accountRowTop {
+  /* margin: 0 0 0px; */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 15px;
+  font-size: 15px;
+}
+
+.accountRowType,
+.accountRowDate {
+  font-size: 13px;
+  color: #b8c2d6;
+}
+
+.accountRowText {
+  margin: 4px 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f4f5f9;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.accountRowMuted {
+  color: #b8c2d6;
+}
+
+.accountRowStatuses {
+  margin: 6px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: right;
+}
+
+.accountStatus {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  border-radius: 999px;
+}
+
+.accountStatusPending {
+  color: #f5b73b;
+}
+
+.accountStatusCompleted {
+  color: #00ff2f;
+}
+
+.accountStatusCancelled {
+  color: #e10a2d;
+}
+
+.accountRowArrow {
+  flex-shrink: 0;
+  color: #b8c2d6;
+  transition: color 150ms;
+}
+
+.accountRowLink:hover .accountRowArrow {
+  color: #a5aeff;
+}
+
+/* A facility picks which list to look at */
+.accountKindCards {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 12px;
+}
+
+.accountKindCard {
+  height: 38px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #b8c2d6;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountKindCard:hover {
+  color: #f4f5f9;
+  border-color: #a5aeff4c;
+  background-color: #a5aeff4c;
+}
+
+.accountKindCardOn,
+.accountKindCardOn:hover {
+  color: #f4f5f9;
+  background-color: #12244a;
+}
+
+/* ---------------- 7. pager and loading states ---------------- */
+.accountPager {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.accountPagerBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #f4f5f9;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 150ms ease-in-out;
+}
+
+.accountPagerBtn:hover:not(:disabled) {
+  color: #a5aeff;
+  border-color: #a5aeff;
+}
+
+.accountPagerBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.accountPagerText {
+  font-size: 13px;
+  color: #b8c2d6;
+}
+
+/* Loading..., the failed line and the nothing-to-show line */
+.accountStateText {
+  margin: 0;
+  padding: 24px 8px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #b8c2d6;
+}
+
+/* "Try again" is plain grey text with a circular arrow */
+.accountRetry {
+  margin-left: 6px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: #b8c2d6;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 150ms;
+}
+
+.accountRetry:hover {
+  color: #a5aeff;
+}
+
+/* ---------------- 8. popups ---------------- */
+.accountOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  background-color: rgba(5, 11, 26, 0.78);
+}
+
+.accountModalBox {
+  width: 440px;
+  max-width: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+  color: #f4f5f9;
+  background-color: #061632;
+  border: 1px solid #12244a;
+  border-radius: 12px;
+  outline: none;
+}
+
+.accountModalBoxWide {
+  width: 540px;
+}
+
+.accountModalBody {
+  padding: 20px 22px 22px;
+}
+
+.accountModalText {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #f4f5f9;
+}
+
+.accountModalMuted {
+  color: #b8c2d6;
+}
+
+.accountDisclaimer {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b8c2d6;
+  background-color: #07132b;
+  border: 1px solid #12244a;
+  border-radius: 8px;
+}
+
+.accountModalButtons {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+/* ---------------- 9. printing ---------------- */
+/* The page that is printed when someone exports. It is hidden on the screen. */
+.accountPrintSheet {
+  display: none;
+}
+
+
+/* ---------------- phones ---------------- */
+@media (max-width: 899.98px) {
+
+  .accountFlex{
+    display: block;
+  }
+  .accountChips {
+    column-gap: 15px;
+    row-gap: 5px;
+  }
+  .accountChip {
+    width: 20%;
+    height: 35px;
+  }
+  .accountRowMainFlex {
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .accountCardHead {
+    padding: 5px 5px 5px 8px;
+  }
+
+  .accountCardBody,
+  .accountModalBody {
+    padding: 8px;
+  }
+
+  .accountGrid,
+  .accountChecks,
+  .accountTiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .accountActionRow {
+    justify-content: center;
+  }
+  .accountActionRow .accountButton{
+    flex: 1 1 40%;
+    font-size: 13px;
+    max-width: 300px;
+  }
+  .accountModalButtons .accountButton {
+    flex: 1 1 42%;
+    font-size: 13px;
+  }
+
+  .accountDateAdd {
+    flex-wrap: wrap;
+  }
+
+  .accountRow {
+    padding: 10px;
+  }
+}
+
+.fadeIn{
+  animation: modalFade 300ms ease-in-out 0ms 1;
+}
+
+@keyframes modalFade{
+  0%{
+    opacity: 0;
+    transform: scale(0);
+  }
+  40%{
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+  100%{
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes tabFade{
+  0%{
+    opacity: 0;
+    transform: scale(0);
+  }
+  50%{
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100%{
+    opacity: 1;
+  }
+}
